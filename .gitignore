@@ -1,0 +1,7 @@
+# 로컬 환경 변수
+.env
+.env.local
+
+# Windows 탐색기 생성 파일
+Thumbs.db
+Desktop.ini
