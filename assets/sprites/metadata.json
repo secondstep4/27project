@@ -1,0 +1,57 @@
+{
+  "schema": "27project-facilities-icons-v1",
+  "created": "2026-12-30",
+  "facilities": {
+    "file": "assets/sprites/facilities.png",
+    "cell": {
+      "width": 120,
+      "height": 80
+    },
+    "anchor": [
+      60,
+      60
+    ],
+    "columns": [
+      "stand",
+      "bike",
+      "sun",
+      "house"
+    ],
+    "rows": [
+      "base",
+      "upgrade"
+    ]
+  },
+  "fieldUpgrade": {
+    "file": "assets/sprites/field_hoe.png",
+    "size": {
+      "width": 64,
+      "height": 48
+    },
+    "anchor": [
+      32,
+      40
+    ]
+  },
+  "icons": {
+    "file": "assets/sprites/icons.png",
+    "cell": {
+      "width": 32,
+      "height": 32
+    },
+    "order": [
+      "field",
+      "stand",
+      "hoe",
+      "bike",
+      "sun",
+      "shelf",
+      "house",
+      "seed",
+      "brand",
+      "lamp",
+      "bag",
+      "mirror"
+    ]
+  }
+}
