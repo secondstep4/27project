@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>27project · W08 2차 창작 도트 시안 미리보기</title>
+  <style>
+    :root {
+      --bg: #f5efe0;
+      --card: #fffdf6;
+      --ink: #382b30;
+      --line: #d6ccb6;
+      --accent: #3d7d52;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Malgun Gothic", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    p.lead { margin: 0 0 18px; color: #5b4d47; font-size: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+      font-size: 13px;
+    }
+    button, select {
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button.active { background: var(--accent); color: #fff; }
+    canvas, img.pixel {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+    .stage-wrap {
+      background: repeating-conic-gradient(#ece6d7 0% 25%, #f6f2e7 0% 50%) 50% / 16px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+    }
+    .meta {
+      font-size: 12px;
+      color: #5b4d47;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .board-wrap img {
+      max-width: 100%;
+      height: auto;
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>27project · W08 2차 창작 도트 시안 미리보기</h1>
+  <p class="lead">24×24px 공통 소체 + 5레이어 파츠(소체·의상·헤어/말귀·좌/우 귀 장식·꼬리)와 현행 14×16px 비교, 32×16 타일·T03 가림 시험</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. 실시간 4방향 × 4모션 애니메이션</h2>
+      <div class="controls">
+        <label>배율
+          <select id="zoom">
+            <option value="2">2× (실게임 근접)</option>
+            <option value="3" selected>3× (추천 검수)</option>
+            <option value="4">4× (도트 정밀)</option>
+            <option value="1">1× (원본 24px)</option>
+          </select>
+        </label>
+        <label>모션
+          <select id="motion">
+            <option value="walk" selected>walk (이동)</option>
+            <option value="idle">idle (대기)</option>
+            <option value="work">work (작업)</option>
+            <option value="handle">handle (들기·운반)</option>
+          </select>
+        </label>
+        <label>방향
+          <select id="dir">
+            <option value="ALL" selected>4방향 동시 (SE·SW·NE·NW)</option>
+            <option value="SE">SE (앞 오른쪽)</option>
+            <option value="SW">SW (앞 왼쪽)</option>
+            <option value="NE">NE (뒤 오른쪽)</option>
+            <option value="NW">NW (뒤 왼쪽)</option>
+          </select>
+        </label>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="anim"></canvas>
+      </div>
+      <div class="meta" id="animMeta">로딩 중...</div>
+    </section>
+
+    <section class="card">
+      <h2>2. 5레이어 분해 &amp; 의상 4종 교체 (교복 · 체육복 · 앞치마 · 실험 가운)</h2>
+      <div class="stage-wrap">
+        <img class="pixel" id="layersImg" src="../assets/samples/sheet_layers_outfits_24x24.png" alt="5레이어 및 의상 4종 시트" width="432" height="360">
+      </div>
+      <div class="meta">
+        1행: 꼬리 → 소체 → 교복 → 헤어/말귀 → 귀 장식 → 합성 완성<br>
+        2~5행: 스페셜 위크·하루 우라라·골드 쉽·아그네스 타키온·라이스 샤워의 교복 / 체육복 / 앞치마 / 가운 적용
+      </div>
+    </section>
+  </div>
+
+  <section class="card board-wrap" style="margin-bottom:18px">
+    <h2>3. 시설 4종(기본/강화 전후) · 호미 거치대 · 상점 전용 아이콘 12종</h2>
+    <img class="pixel" src="../assets/sprites/facilities_preview_2x.png" alt="시설 및 상점 아이콘 검수 보드">
+  </section>
+
+  <section class="card board-wrap">
+    <h2>4. 통합 비교 보드 (좌상: 14×16 vs 24×24 실전 배치 · 하단: 8인 4방향/소품)</h2>
+    <img class="pixel" src="../assets/samples/preview_board_4x.png" alt="24x24 도트 비교 보드 4배 확대">
+  </section>
+
+  <script type="module">
+    const [meta, sheet] = await Promise.all([
+      fetch('../assets/samples/metadata.json').then(r => r.json()),
+      new Promise((resolve, reject) => {
+        const img = new Image()
+        img.onload = () => resolve(img)
+        img.onerror = reject
+        img.src = '../assets/samples/sheet_characters_24x24.png'
+      })
+    ])
+
+    const canvas = document.getElementById('anim')
+    const ctx = canvas.getContext('2d')
+    const zoomEl = document.getElementById('zoom')
+    const motionEl = document.getElementById('motion')
+    const dirEl = document.getElementById('dir')
+    const metaEl = document.getElementById('animMeta')
+
+    const chars = Object.values(meta.characters)
+    const dirsAll = ['SE', 'SW', 'NE', 'NW']
+
+    function render(now) {
+      const zoom = Number(zoomEl.value)
+      const motion = motionEl.value
+      const dirMode = dirEl.value
+      const dirs = dirMode === 'ALL' ? dirsAll : [dirMode]
+      const mInfo = meta.motions[motion]
+      const frameIdx = Math.floor((now / 1000) * mInfo.fps) % mInfo.frames.length
+      const targetFrameId = mInfo.frames[frameIdx]
+
+      const cols = dirs.length
+      const rows = chars.length
+      const cell = 28
+      canvas.width = cols * cell * zoom
+      canvas.height = rows * cell * zoom
+      ctx.imageSmoothingEnabled = false
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      chars.forEach((ch, r) => {
+        dirs.forEach((d, c) => {
+          const entry = ch.directions[d].find(f => f.frame === targetFrameId)
+          const dx = (c * cell + 2) * zoom
+          const dy = (r * cell + 2) * zoom
+          // 반투명 접지 그림자 (T03 기준)
+          ctx.fillStyle = 'rgba(36, 56, 39, 0.32)'
+          ctx.fillRect(dx + 6 * zoom, dy + 21 * zoom, 12 * zoom, 2 * zoom)
+          ctx.drawImage(sheet, entry.x, entry.y, entry.w, entry.h, dx, dy, entry.w * zoom, entry.h * zoom)
+        })
+      })
+      metaEl.textContent = `규격 ${meta.cellSize.width}×${meta.cellSize.height}px · 발 앵커 (12,22) · 현재 프레임: ${targetFrameId} (${mInfo.fps}fps) · 캐릭터: ${chars.map(c => c.name + '(' + (c.earAccSide === 'right' ? '우측귀' : '좌측귀') + ')').join(', ')}`
+      requestAnimationFrame(render)
+    }
+    requestAnimationFrame(render)
+  </script>
+</body>
+</html>

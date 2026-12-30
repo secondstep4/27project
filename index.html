@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9eb">
+  <title>학원 농장 · 27project v0.1.1</title>
+  <link href="style.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body>
+  <header>
+    <h1><span class="logo" data-icon="stock"></span>학원 농장</h1>
+    <div class="wallet">
+      <div id="gold"><span data-icon="gold"></span><div>골드 <small>G</small><strong>0</strong></div>
+        <output id="receipt"></output>
+      </div>
+      <div id="stock"><span data-icon="stock"></span><div>당근 재고 <small>개</small><strong>0</strong></div></div>
+      <div id="energy" hidden><span data-icon="energy"></span><div>에너지 <small>E</small><strong>0</strong></div></div>
+      <div id="research" hidden><span data-icon="research"></span><div>연구 <small>R</small><strong>0</strong></div></div>
+    </div>
+    <button id="stats" aria-label="사업 통계">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>통계
+    </button>
+  </header>
+  <main>
+    <section id="farm" aria-label="농장 지도">
+      <canvas id="world" aria-label="학원 당근밭. 일꾼을 눌러보세요."></canvas>
+      <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0q0 5-7 12-7-7-7-12Z"/><circle cx="12" cy="10" r="2"/></svg><span id="place">학원 앞마당</span></div>
+      <div id="bonus" hidden></div>
+      <section id="guide" hidden aria-live="polite">
+        <button id="dismiss" aria-label="해금 안내 닫기">×</button>
+        <b></b>
+        <p></p>
+        <button id="jump"></button>
+      </section>
+      <button id="west" aria-label="서쪽 보기" hidden>‹</button>
+      <button id="east" aria-label="동쪽 보기" hidden>›</button>
+      <div id="message" role="status"></div>
+      <div class="controls">
+        <button id="grow"><span data-icon="stock"></span>당근 재배하기</button>
+        <button id="toggle" aria-expanded="false" aria-controls="shop"><span data-icon="shop"></span>상점</button>
+      </div>
+    </section>
+    <aside id="shop" aria-label="상점">
+      <div class="shop-title">
+        <h2><span data-icon="shop"></span>상점</h2>
+        <button id="close" aria-label="상점 닫기">×</button>
+      </div>
+      <nav aria-label="분야"></nav>
+      <div class="scroll">
+        <div id="starter">
+          <span data-icon="stock"></span>
+          <div><b>첫 수확</b><p id="firstSale"></p></div>
+        </div>
+        <div id="offers"></div>
+        <div id="next">
+          <span class="locked"></span>
+          <div><div class="next-head"><b id="nextTitle">다음 해금</b><span id="nextTab"></span></div><p id="hint"></p><progress></progress><small></small></div>
+        </div>
+      </div>
+      <div id="flow">
+        <h3>농장 현황</h3>
+        <div>자동 생산 <strong id="production"></strong></div>
+        <div>판매 능력 <strong id="sales"></strong></div>
+        <div>다음 정산 <strong id="change"></strong></div>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <button id="history" aria-label="지난 뉴스 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v5h5l11 4V5L8 10Zm5 5 2 6H6l-2-6m17-5v4"/></svg>
+      학원 소식
+    </button>
+    <div id="ticker"><span></span></div>
+    <button id="log">기록 <span>›</span></button>
+  </footer>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><h2 id="title"></h2><button aria-label="닫기">×</button></form>
+    <div id="body"></div>
+  </dialog>
+  <div id="warning" role="alert" hidden></div>
+</body>
+</html>

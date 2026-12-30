@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>농장 렌더링 시험</title>
+<style>body {margin:0} canvas {width:960px;image-rendering:pixelated}</style>
+<canvas width="480" height="300"></canvas>
+<pre>시험 준비 중</pre>
+<script type="module">
+import { person, field } from '../art.mjs'
+
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const background = document.createElement('canvas')
+background.width = canvas.width
+background.height = canvas.height
+const base = background.getContext('2d')
+base.fillStyle = '#abdb5d'
+base.fillRect(0, 0, 480, 300)
+field(base, 240, 140)
+
+window.bench = async count => {
+  const frames = [], draw = [], inputs = []
+  const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
+  const input = () => {
+    const start = performance.now()
+    requestAnimationFrame(() => inputs.push(performance.now() - start))
+  }
+  canvas.addEventListener('click', input)
+  let last = await frame()
+  for (let i = -20; i < 120; i++) {
+    const time = await frame()
+    const begin = performance.now()
+    ctx.drawImage(background, 0, 0)
+    for (let j = 0; j < count; j++) {
+      const t = time / 1000 + j * 0.721
+      const x = 30 + (j * 37 % 420) + 18 * Math.cos(t)
+      const y = 32 + (j * 71 % 246) + 9 * Math.sin(t)
+      person(ctx, Math.round(x), Math.round(y), j % 3, t, Math.sin(t) > 0, Math.cos(t) < 0)
+    }
+    if (i >= 0) {
+      frames.push(time - last)
+      draw.push(performance.now() - begin)
+      if (i % 10 === 0) canvas.click()
+    }
+    last = time
+  }
+  canvas.removeEventListener('click', input)
+  const mean = values => +(values.reduce((a,b) => a+b, 0) / values.length).toFixed(3)
+  const sorted = [...frames].sort((a,b) => a - b)
+  const percentile = n => +sorted[Math.ceil(sorted.length * n / 100) - 1].toFixed(3)
+  const result = { count, frame: mean(frames), draw: mean(draw), input: mean(inputs),
+    p95: percentile(95), p99: percentile(99), over50: frames.filter(ms => ms > 50).length,
+    heapMiB: performance.memory?.usedJSHeapSize / 1048576 }
+  document.querySelector('pre').textContent += '\n' + JSON.stringify(result)
+  return result
+}
+
+document.querySelector('pre').textContent = '1 · 100 · 1,000개체 / 단위 ms, MiB'
+if (!location.search) {
+  for (const n of [1, 100, 1000]) await window.bench(n)
+}
+</script>
+</html>

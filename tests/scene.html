@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>W01 지도 검증</title>
+<canvas style="width:1080px;height:840px"></canvas>
+<pre>검사 중</pre>
+<script type="module">
+import { scene } from '../world.mjs'
+import { start, advance, rates, buy } from '../game.mjs'
+import { items } from '../data.mjs'
+
+const canvas = document.querySelector('canvas')
+const map = scene(canvas)
+const output = document.querySelector('pre')
+function check(condition, test) {
+  if (!condition) {
+    output.textContent = 'FAIL ' + test
+    throw Error(test)
+  }
+}
+const s = start()
+s.revenue = s.gold = 100000
+s.energy = s.research = 1000
+const find = id => items.find(item => item.id === id)
+const worker = (x,y) => map.hit(
+  (Math.floor(canvas.width / 2) + x - map.camera) * canvas.clientWidth / canvas.width,
+  (Math.round(canvas.height * .52) + y) * canvas.clientHeight / canvas.height)
+const pixel = (x,y) => canvas.getContext('2d').getImageData(
+  Math.floor(canvas.width / 2) + x - map.camera, Math.round(canvas.height * .52) + y, 1,1).data.join(',')
+
+// 시작 시각을 고정해 구매 효과와 자연스러운 프레임 진행을 구분한다.
+function checkContinuity() {
+  check(buy(s, find('stand')), '가판대 설치')
+  s.time = 2.7 - 139 / 45 + 10.4
+  map.render(s)
+  const original = worker(139, -3)
+  const pose = a => JSON.stringify([a.id, a.kind, a.x, a.y, a.reverse, a.back, a.phase, a.offset, a.path])
+  const before = pose(original)
+  const firstPath = original.path
+  check(original.id === 'stand:0', '시설:순번 ID')
+  const floor = pixel(-140, 45)
+  check(floor !== '118,174,64,255', '길 위 불투명 바닥')
+  for (const key of ['field','field','hoe','bike','sun','house','shelf','lamp','brand']) {
+    check(buy(s, find(key)), key + ' 구입')
+    map.render(s)
+    const current = worker(139, -3)
+    check(current === original && current.path === firstPath && pose(current) === before,
+      key + ' 이후 외형·경로·모션 유지')
+  }
+  const anchor = pixel(168, -34)
+  map.focus('house')
+  map.render(s)
+  advance(s, 10.4)
+  map.render(s)
+  map.drag(map.camera, 10000)
+  map.render(s)
+  check(map.camera === 0 && anchor === pixel(168, -34), '지도 이동 후 밑동')
+  check(worker(139, -3) === original, '정산과 화면 밖 이동 후 개체 유지')
+  const other = worker(0, 23)
+  check(other && other.id !== original.id, '새 일꾼')
+  s.time += 5.2
+  map.render(s)
+  check(!worker(139, -33), '가판대 뒤 가림')
+  s.owned.field = 21
+  map.render(s)
+  const production = rates(s).production
+  s.owned.field++
+  map.render(s)
+  check(rates(s).production === production + 3, '표시 상한 초과 시 생산 유지')
+  // 피버 방문자(오구리 캡)는 지도 이동(camera 변경)에도 월드 좌표 (50,47)에 고정된다.
+  s.time = 70
+  map.drag(map.camera, 10000)
+  map.render(s)
+  const feverBefore = worker(50, 40)
+  check(feverBefore && feverBefore.fever && feverBefore.x === 50, '피버 월드 좌표 출현')
+  map.focus('house')
+  map.render(s)
+  check(map.camera > 0, '동쪽 이동 확인')
+  const screenAtOldSpot = map.hit(
+    (Math.floor(canvas.width / 2) + 50) * canvas.clientWidth / canvas.width,
+    (Math.round(canvas.height * .52) + 40) * canvas.clientHeight / canvas.height)
+  check(!screenAtOldSpot || !screenAtOldSpot.fever, '지도 이동 시 피버 캐릭터 화면 고정 방지')
+  output.textContent = 'PASS · ' + JSON.stringify({ before, floor, anchor, production })
+}
+requestAnimationFrame(checkContinuity)
+</script>
+</html>
