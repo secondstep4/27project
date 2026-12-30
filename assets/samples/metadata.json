@@ -3375,14 +3375,14 @@
         ]
       }
     },
-    "oguri": {
+    "machan": {
       "index": 7,
-      "name": "오구리 캡",
+      "name": "애스톤 마짱",
       "site": "fever",
-      "role": "피버 희귀 방문자",
-      "earAccSide": "right",
+      "role": "피버 희귀 방문자 (마스코트)",
+      "earAccSide": "left",
       "defaultOutfit": "uniform",
-      "prop": "carrot",
+      "prop": "plush",
       "directions": {
         "SE": [
           {

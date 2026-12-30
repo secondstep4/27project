@@ -151,8 +151,13 @@ onArtReady(() => renderShop(true))
 
 function effect(item) {
   if (item.target) return catalog[item.target].name + ' ×' + item.factor
-  if (item.priceFactor) return '단가 ×' + item.priceFactor
-  if (item.productionFactor) return '생산 ×' + item.productionFactor
+  const parts = []
+  if (item.priceFactor) parts.push('단가 ×' + item.priceFactor)
+  if (item.productionFactor) parts.push('자동 생산 ×' + item.productionFactor)
+  if (item.salesFactor) parts.push('판매 능력 ×' + item.salesFactor)
+  if (item.energyFactor) parts.push('에너지 ×' + item.energyFactor)
+  if (item.researchBonus) parts.push('연구 +' + item.researchBonus + 'R/초')
+  if (parts.length) return parts.join(' · ')
   if (item.production) return '자동 생산 +' + item.production + '/초'
   if (item.sales) return '판매 능력 +' + item.sales + '/초'
   return '에너지 +' + item.energy + '/초'

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { items, groups, resources, news, eventNews, guides } from '../data.mjs'
-import { start, available, headlines, restore, saveKey, buy } from '../game.mjs'
+import { start, available, headlines, restore, saveKey, buy, rates } from '../game.mjs'
 
 test('W01 · 상점 ID, 비용, 강화 연결과 누적 매출 해금 경계를 실행 코드로 검사한다', () => {
   const ids = new Set(items.map(item => item.id))
@@ -68,5 +68,30 @@ test('v0.2-1 · 기명 사건 기사는 실제 보유 수 달성 후 1회만 발
   delete legacy.newsLog
   const restored = restore(JSON.stringify(legacy))
   assert.deepEqual(restored.newsLog, [])
-  assert.ok(eventNews.length >= 11)
+  assert.ok(eventNews.length >= 15)
+})
+
+test('2단계 연구 4종 효과와 12품목 구형 저장의 16품목 호환 복원을 검증한다', () => {
+  const s = start()
+  s.revenue = 200000
+  s.gold = 200000
+  s.research = 1000
+  assert.ok(buy(s, items.find(i => i.id === 'field')))
+  assert.ok(buy(s, items.find(i => i.id === 'sun')))
+  const before = rates(s)
+  for (const id of ['rest', 'straight', 'parfait', 'overclock']) {
+    assert.ok(buy(s, items.find(i => i.id === id)), id + ' 연구 구매')
+  }
+  const after = rates(s)
+  assert.ok(Math.abs(after.production - before.production * 1.4) < 1e-9)
+  assert.ok(Math.abs(after.sales - before.sales * 1.5) < 1e-9)
+  assert.ok(Math.abs(after.price - before.price * 1.6) < 1e-9)
+  assert.ok(Math.abs(after.energy - before.energy * 2) < 1e-9)
+  assert.ok(Math.abs(after.research - (before.research + 1)) < 1e-9)
+  // 기존 12개 키만 있는 구형 저장을 16개 카탈로그로 복원할 때 누락 연구가 0으로 채워진다.
+  const oldSave = JSON.parse(JSON.stringify(s))
+  for (const id of ['rest', 'straight', 'parfait', 'overclock']) delete oldSave.owned[id]
+  oldSave.newsLog = []
+  const migrated = restore(JSON.stringify(oldSave))
+  for (const id of ['rest', 'straight', 'parfait', 'overclock']) assert.equal(migrated.owned[id], 0)
 })

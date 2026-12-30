@@ -306,24 +306,24 @@ const CHARACTERS = {
     accMain: '#2f3b66',
     accSub: '#4f82f0'
   },
-  oguri: {
-    id: 'oguri',
-    name: '오구리 캡',
+  machan: {
+    id: 'machan',
+    name: '애스톤 마짱',
     site: 'fever',
-    role: '피버 희귀 방문자',
-    earAccSide: 'right',
+    role: '피버 희귀 방문자 (마스코트)',
+    earAccSide: 'left', // 암말 좌측 귀 장식
     defaultOutfit: 'uniform',
-    prop: 'carrot',
-    hair: '#cfd7e3',
-    hairHi: '#f4f8ff',
-    hairDark: '#8b97ab',
-    eye: '#4b6ca6',
+    prop: 'plush',
+    hair: '#ad3845',
+    hairHi: '#db5c6a',
+    hairDark: '#6e1f2b',
+    eye: '#e09b34',
     hasBlaze: false,
     hairStyle: 'fluffy',
-    tailStyle: 'full',
-    accStyle: 'diamond',
-    accMain: '#385898',
-    accSub: '#e34857',
+    tailStyle: 'short',
+    accStyle: 'ribbon',
+    accMain: '#e03c4b',
+    accSub: '#fcfbff',
     fever: true
   },
   airgroove: {
@@ -1068,6 +1068,17 @@ function drawProp(type) {
       '.#wwww#.',
       '..####..'
     ], { '#': PAL.ink, w: '#fcfbff', c: '#4a2e22', d: '#d9d0c1' })
+  } else if (type === 'plush') {
+    // 애스톤 마짱용 마짱 마스코트 인형
+    s.ascii(1, 1, [
+      '.#r##r#.',
+      '#rwwwwr#',
+      '#w#ww#w#',
+      '#rwwwwr#',
+      '.#rrrr#.',
+      '.#rwwr#.',
+      '..####..'
+    ], { '#': PAL.ink, r: '#e03c4b', w: '#fcfbff' })
   }
   return s
 }

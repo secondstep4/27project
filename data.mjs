@@ -41,7 +41,16 @@ export const items = [
   { id: 'bag', group: 'boost', name: '대형 짐받이', goal: 3200, cost: { gold: 1750 },
     target: 'bike', factor: 2, hint: '배달 가방이 터질 것 같아요.', description: '자전거 배달의 판매 능력이 2배가 됩니다.' },
   { id: 'mirror', group: 'boost', name: '집광 반사판', goal: 7500, cost: { gold: 3500, energy: 150 },
-    target: 'sun', factor: 2, hint: '햇빛 한 줄기도 귀해요.', description: '태양광 발전소의 에너지 생산량이 2배가 됩니다.' }
+    target: 'sun', factor: 2, hint: '햇빛 한 줄기도 귀해요.', description: '태양광 발전소의 에너지 생산량이 2배가 됩니다.' },
+  // 2단계 연구 4종 (남는 연구 R 해소 · 원하는 순서로 선택 가능)
+  { id: 'rest', group: 'lab', name: '효율적 휴식 표준화', goal: 18000, cost: { research: 120 },
+    productionFactor: 1.4, hint: '쉬는 시간도 연구 대상일까요?', description: '히시 미라클의 제안으로 휴식 시간을 늘렸더니 모든 자동 생산량이 40% 올랐습니다.' },
+  { id: 'straight', group: 'lab', name: '직선 물류 동선학', goal: 35000, cost: { research: 180 },
+    salesFactor: 1.5, hint: '커브를 없애면 더 빨리 팔릴까요?', description: '칼스톤 라이트 오의 직선 철학으로 모든 판매 능력이 50% 늘어납니다.' },
+  { id: 'parfait', group: 'lab', name: '당근 스위츠 레시피', goal: 80000, cost: { research: 260 },
+    priceFactor: 1.6, hint: '당근이 디저트로 변신한다는 소문이…', description: '메지로 맥퀸의 품평을 거친 디저트 당근으로 모든 당근의 판매 단가가 60% 오릅니다.' },
+  { id: 'overclock', group: 'lab', name: '타키온 에너지 증폭식', goal: 180000, cost: { research: 350 },
+    energyFactor: 2, researchBonus: 1, hint: '남는 에너지를 연구 노트에 쏟아볼까요?', description: '모든 에너지 생산량이 2배가 되고, 연구 진행 속도가 초당 +1R 늘어납니다.' }
 ]
 export const study = { goal: 900, rate: 0.5 }
 
@@ -81,5 +90,13 @@ export const eventNews = [
   { id: 'N07-06b', title: '온실 2동에 합류한 미호노 부르봉 “온도 22.4도, 당근 성장 최적 조건 확인”',
     when: s => s.owned.house >= 2 },
   { id: 'N07-09', title: '연구부 첫 당근 논문 발표! 학원 이사회 “이게 진짜 부채를 갚고 있네?”',
-    when: s => s.owned.seed >= 1 || s.owned.brand >= 1 }
+    when: s => s.owned.seed >= 1 || s.owned.brand >= 1 },
+  { id: 'N07-16', title: '‘효율적 휴식 표준화’ 채택! 히시 미라클 “쉬는 시간 늘렸더니 생산량이 올랐어요”',
+    when: s => s.owned.rest >= 1 },
+  { id: 'N07-13b', title: '직선 물류 동선학 발표! 칼스톤 라이트 오 “커브? 그런 건 지도에 없다”',
+    when: s => s.owned.straight >= 1 },
+  { id: 'N07-17', title: '당근 스위츠 레시피 완성! 메지로 맥퀸의 극찬에 명문가 주문 폭주',
+    when: s => s.owned.parfait >= 1 },
+  { id: 'N07-19', title: '타키온 에너지 증폭식 가동 — 연구부 칠판이 밤에도 은은하게 빛난다는 소문',
+    when: s => s.owned.overclock >= 1 }
 ]

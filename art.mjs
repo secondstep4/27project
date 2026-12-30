@@ -114,8 +114,10 @@ export const roster = [
     '라이스 샤워: 온실 안은 따뜻해서 당근도 기분 좋아 보여요…!',
     '라이스 샤워: 물도 햇살도 적당하게… 라이스, 열심히 돌볼게요!'
   ] },
-  { id: 'oguri', name: '오구리 캡', lines: [
-    '오구리 캡 발견! 주문서가 식탁 끝까지 왔다! (판매 단가 ×2)'
+  { id: 'machan', name: '애스톤 마짱', lines: [
+    '애스톤 마짱 발견! “저를 기억해 주셨군요…!” (판매 단가 ×2)',
+    '애스톤 마짱 발견! “마스코트는 절대 잊히지 않아요!” (판매 단가 ×2)',
+    '애스톤 마짱 발견! “사진 한 장 남길까요? 찰칵!” (판매 단가 ×2)'
   ] },
   { id: 'airgroove', name: '에어 그루브', lines: [
     '에어 그루브: 골드 쉽, 또 이상한 메뉴판을 붙였느냐…!',
@@ -163,7 +165,10 @@ const hoeSheet = loadSheet('./assets/sprites/field_hoe.png')
 const iconSheet = loadSheet('./assets/sprites/icons.png')
 
 const facilityCols = { stand: 0, bike: 1, sun: 2, house: 3 }
-const shopIconOrder = ['field', 'stand', 'hoe', 'bike', 'sun', 'shelf', 'house', 'seed', 'brand', 'lamp', 'bag', 'mirror']
+const shopIconOrder = [
+  'field', 'stand', 'hoe', 'bike', 'sun', 'shelf', 'house', 'seed', 'brand',
+  'lamp', 'bag', 'mirror', 'rest', 'straight', 'parfait', 'overclock'
+]
 
 export function facilitySprite(c, x, y, type, upgraded = false) {
   const col = facilityCols[type]
@@ -194,7 +199,7 @@ export function shopIcon(id, fallback) {
   const c = image.getContext('2d')
   c.imageSmoothingEnabled = false
   const idx = shopIconOrder.indexOf(id)
-  if (idx >= 0 && iconSheet && iconSheet.complete && iconSheet.naturalWidth >= 384) {
+  if (idx >= 0 && iconSheet && iconSheet.complete && iconSheet.naturalWidth >= 512) {
     c.drawImage(iconSheet, idx * 32, 0, 32, 32, 4, 4, 56, 56)
     return image
   }

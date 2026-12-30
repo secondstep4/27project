@@ -701,10 +701,69 @@ const SHOP_ICONS = [
     s.line(8, 18, 18, 8, P.pureWhite, 3)
     s.line(15, 19, 23, 11, P.glow, 2)
     s.px(24, 5, P.gold); s.px(25, 5, P.pureWhite); s.px(24, 4, P.pureWhite)
+  }),
+  // 12: rest (효율적 휴식 표준화 · 푹신한 베개 + Zzz 시계)
+  iconFrame(s => {
+    s.box(4, 15, 24, 11, '#b8d8f8', P.ink)
+    s.rect(6, 17, 20, 4, P.pureWhite)
+    s.rect(6, 22, 20, 2, '#7faad9')
+    // 위쪽 Zzz
+    s.rect(19, 5, 5, 2, P.blue); s.px(21, 7, P.blue); s.px(20, 8, P.blue); s.rect(19, 9, 5, 2, P.blue)
+    s.rect(12, 8, 4, 1, P.blueHi); s.px(13, 9, P.blueHi); s.rect(12, 10, 4, 1, P.blueHi)
+    // 작은 당근 뱃지
+    drawMiniCarrot(s, 9, 14)
+  }),
+  // 13: straight (직선 물류 동선학 · 파란 설계도 + 빨간 직선 화살표)
+  iconFrame(s => {
+    s.box(4, 6, 24, 20, P.blue, P.ink)
+    s.rect(6, 8, 20, 16, '#2d578c')
+    for (let x = 10; x < 26; x += 5) s.rect(x, 8, 1, 16, '#4373ab')
+    for (let y = 12; y < 24; y += 5) s.rect(6, y, 20, 1, '#4373ab')
+    // 굵은 직선 화살표
+    s.rect(7, 14, 14, 4, P.red)
+    s.rect(8, 15, 12, 2, P.gold)
+    s.rect(19, 11, 2, 10, P.red)
+    s.rect(21, 12, 2, 8, P.red)
+    s.rect(23, 14, 2, 4, P.red)
+  }),
+  // 14: parfait (당근 스위츠 레시피 · 당근 파르페!)
+  iconFrame(s => {
+    // 파르페 유리잔
+    s.rect(11, 25, 10, 3, P.ink)
+    s.rect(14, 21, 4, 5, P.glass)
+    s.box(9, 11, 14, 11, P.glassHi, P.ink)
+    s.rect(10, 13, 12, 3, P.carrot) // 당근 무스층
+    s.rect(10, 16, 12, 3, P.cream)  // 생크림층
+    s.rect(10, 19, 12, 2, P.carrotHi)
+    // 위쪽 휘핑크림 + 미니 당근 토핑
+    s.circle(16, 9, 5, P.ink)
+    s.circle(16, 9, 4, P.pureWhite)
+    drawMiniCarrot(s, 17, 9)
+  }),
+  // 15: overclock (타키온 에너지 증폭식 · 빛나는 에너지 플라스크 + 번개)
+  iconFrame(s => {
+    s.box(12, 5, 8, 5, P.pureWhite, P.ink)
+    s.box(7, 10, 18, 17, '#1f2d42', P.ink)
+    s.rect(8, 16, 16, 10, P.greenGlow)
+    s.rect(9, 17, 5, 3, P.glow)
+    // 노란 번개 심볼
+    s.ascii(13, 11, [
+      '...##.',
+      '..#y#.',
+      '.#yy##',
+      '##yy#.',
+      '..#y#.',
+      '..##..'
+    ], { '#': P.ink, y: P.gold })
+    // 주위 반짝임
+    s.px(4, 8, P.glow); s.px(27, 8, P.greenGlow); s.px(27, 22, P.glow)
   })
 ]
 
-const ICON_IDS = ['field', 'stand', 'hoe', 'bike', 'sun', 'shelf', 'house', 'seed', 'brand', 'lamp', 'bag', 'mirror']
+const ICON_IDS = [
+  'field', 'stand', 'hoe', 'bike', 'sun', 'shelf', 'house', 'seed', 'brand',
+  'lamp', 'bag', 'mirror', 'rest', 'straight', 'parfait', 'overclock'
+]
 
 function buildAll() {
   fs.mkdirSync(OUT_DIR, { recursive: true })
@@ -726,8 +785,8 @@ function buildAll() {
   SHOP_ICONS.forEach((ic, i) => iconSheet.blit(ic, i * 32, 0))
   iconSheet.save(path.join(OUT_DIR, 'icons.png'))
 
-  // 4) 한눈에 보는 시설·강화 전후 + 아이콘 12종 검수 보드 (2× 확대)
-  const board = new Surface(512, 240)
+  // 4) 한눈에 보는 시설·강화 전후 + 아이콘 16종 검수 보드 (2× 확대)
+  const board = new Surface(512, 278)
   board.fill('#f5efe0')
   // 상단 2행: 4시설 기본(윗줄) vs 강화 적용(아랫줄) 잔디 배경 위 배치
   board.rect(8, 8, 496, 174, P.grass)
@@ -739,15 +798,18 @@ function buildAll() {
     board.blit(b, x, 96)
     board.blit(ups[i], x, 96)
   })
-  // 하단: 호미 거치대 + 상점 아이콘 12종 (체크 배경)
-  for (let py = 188; py < 234; py += 4) {
+  // 하단: 호미 거치대 + 상점 아이콘 16종 (2줄 배치, 체크 배경)
+  for (let py = 188; py < 272; py += 4) {
     for (let px = 8; px < 504; px += 4) {
       board.rect(px, py, 4, 4, ((px + py) / 4) % 2 ? '#e9e4d5' : '#f4f0e4')
     }
   }
-  board.blit(hoeUp, 12, 186)
-  SHOP_ICONS.forEach((ic, i) => {
-    board.blit(ic, 84 + i * 35, 195)
+  board.blit(hoeUp, 12, 206)
+  SHOP_ICONS.slice(0, 12).forEach((ic, i) => {
+    board.blit(ic, 84 + i * 35, 193)
+  })
+  SHOP_ICONS.slice(12).forEach((ic, i) => {
+    board.blit(ic, 84 + i * 35, 233)
   })
   board.scale(2).save(path.join(OUT_DIR, 'facilities_preview_2x.png'))
 

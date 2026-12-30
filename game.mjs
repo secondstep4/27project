@@ -52,6 +52,9 @@ export function buy(state, item) {
 
 export function rates(state, settling = false) {
   let productionFactor = 1
+  let salesFactor = 1
+  let energyFactor = 1
+  let researchBonus = 0
   const result = {
     production: 0, sales: carrot.sales, energy: 0,
     research: state.revenue >= study.goal ? study.rate : 0,
@@ -62,6 +65,9 @@ export function rates(state, settling = false) {
     if (!state.owned[item.id]) continue
     if (item.priceFactor) result.price *= item.priceFactor
     if (item.productionFactor) productionFactor *= item.productionFactor
+    if (item.salesFactor) salesFactor *= item.salesFactor
+    if (item.energyFactor) energyFactor *= item.energyFactor
+    if (item.researchBonus) researchBonus += item.researchBonus
     if (!item.growth) continue
     // 대상 시설에 적용되는 모든 강화를 곱연산으로 합산한다 (v0.2 다중 강화 호환).
     const multiplier = items.reduce((acc, other) =>
@@ -70,6 +76,9 @@ export function rates(state, settling = false) {
     for (const key of ['production', 'sales', 'energy']) result[key] += (item[key] ?? 0) * count
   }
   result.production *= productionFactor
+  result.sales *= salesFactor
+  result.energy *= energyFactor
+  if (state.revenue >= study.goal) result.research += researchBonus
   return result
 }
 
@@ -153,8 +162,12 @@ export function restore(raw) {
     state.capacity = 0
     state.introduced = [...new Set(items.filter(item => available(state, item)).map(item => item.group))]
   }
-  // v0.1.1 이전 저장에 newsLog가 없으면 빈 배열로 호환 복원한다.
+  // v0.1.1 이전 저장에 newsLog가 없거나 신규 연구 ID가 누락돼 있으면 기본값으로 호환 복원한다.
   if (!('newsLog' in state)) state.newsLog = []
+  if (!state.owned || typeof state.owned !== 'object' || Array.isArray(state.owned)) throw Error('저장 형식 오류')
+  for (const item of items) {
+    if (!(item.id in state.owned)) state.owned[item.id] = 0
+  }
   const valid = n => Number.isFinite(n) && n >= 0
   const known = id => items.some(item => item.id === id)
   const knownNews = id => eventNews.some(entry => entry.id === id)
@@ -163,6 +176,7 @@ export function restore(raw) {
     !Array.isArray(state.introduced) || !state.introduced.every(group => items.some(item => item.group === group)) ||
     !Array.isArray(state.seen) || !state.seen.every(known) ||
     !Array.isArray(state.newsLog) || !state.newsLog.every(knownNews) ||
+    !Object.keys(state.owned).every(known) ||
     !items.every(item => Number.isSafeInteger(state.owned[item.id]) && valid(state.owned[item.id]) &&
       (item.growth || state.owned[item.id] <= 1)) ||
     !Object.keys(resources).every(key => valid(state[key]))) throw Error('저장 형식 오류')
