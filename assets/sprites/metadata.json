@@ -1,6 +1,6 @@
 {
-  "schema": "27project-facilities-icons-v1",
-  "created": "2026-12-30",
+  "schema": "27project-facilities-icons-v3",
+  "created": "2027-01-01",
   "facilities": {
     "file": "assets/sprites/facilities.png",
     "cell": {
@@ -15,11 +15,37 @@
       "stand",
       "bike",
       "sun",
-      "house"
+      "house",
+      "kitchen",
+      "express",
+      "crank",
+      "monument",
+      "ramen_shop",
+      "food_truck",
+      "goods_studio",
+      "sns_agency",
+      "orbital_power",
+      "carrot_complex",
+      "world_hub"
     ],
     "rows": [
       "base",
-      "upgrade"
+      "upgrade",
+      "secondary"
+    ],
+    "upgrade": [
+      "shelf",
+      "bag",
+      "mirror",
+      "lamp",
+      "jumbo",
+      "rail",
+      "gear"
+    ],
+    "secondary": [
+      "pos",
+      "plow",
+      "prism"
     ]
   },
   "fieldUpgrade": {
@@ -55,7 +81,59 @@
       "rest",
       "straight",
       "parfait",
-      "overclock"
+      "overclock",
+      "kitchen",
+      "plow",
+      "express",
+      "jumbo",
+      "crank",
+      "pos",
+      "rail",
+      "monument",
+      "gear",
+      "prism",
+      "dispatch",
+      "rapid",
+      "division",
+      "gloves",
+      "tachyon",
+      "menu",
+      "cutlet",
+      "ramen",
+      "cake",
+      "repair",
+      "takoyaki",
+      "lunch",
+      "scale",
+      "saint_prayer",
+      "machan_doll",
+      "cookie",
+      "cushion",
+      "souvenir",
+      "premium",
+      "ornament",
+      "red_desire",
+      "shopping_street",
+      "fortune_stats",
+      "magic_farm",
+      "creek_snack",
+      "falco_stage",
+      "karen_sns",
+      "clone_log",
+      "dubai_export",
+      "pearl_world",
+      "ramen_shop",
+      "food_truck",
+      "goods_studio",
+      "sns_agency",
+      "orbital_power",
+      "carrot_complex",
+      "world_hub",
+      "hachimi",
+      "milk_pudding",
+      "fengshui",
+      "doujin",
+      "multiverse"
     ]
   }
 }

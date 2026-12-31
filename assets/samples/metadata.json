@@ -1,6 +1,6 @@
 {
   "schema": "27project-art-sample-v3",
-  "created": "2026-12-30",
+  "created": "2026-12-31",
   "rightsPolicy": "우마무스메 2차 창작 독자 제작 픽셀아트 (공식 에셋 미사용)",
   "cellSize": {
     "width": 24,
@@ -5229,6 +5229,4676 @@
             "motion": "handle",
             "x": 144,
             "y": 1032,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "fine": {
+      "index": 11,
+      "name": "파인 모션",
+      "site": "kitchen",
+      "role": "특식 조리실 1호 (국물 시식)",
+      "earAccSide": "left",
+      "defaultOutfit": "apron",
+      "prop": "bowl",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1056,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1080,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1104,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1128,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "bono": {
+      "index": 12,
+      "name": "히시 아케보노",
+      "site": "kitchen",
+      "role": "특식 조리실 2호 (대형 솥 담당)",
+      "earAccSide": "right",
+      "defaultOutfit": "apron",
+      "prop": "ladle",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1152,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1176,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1200,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1224,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "light": {
+      "index": 13,
+      "name": "칼스톤 라이트 오",
+      "site": "express",
+      "role": "직선 특급 물류소 1호 (직송)",
+      "earAccSide": "right",
+      "defaultOutfit": "jersey",
+      "prop": "parcel",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1248,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1272,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1296,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1320,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "curren": {
+      "index": 14,
+      "name": "카렌짱",
+      "site": "express",
+      "role": "직선 특급 물류소 2호 (홍보)",
+      "earAccSide": "left",
+      "defaultOutfit": "uniform",
+      "prop": "phone",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1344,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1368,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1392,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1416,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "gentildonna": {
+      "index": 15,
+      "name": "젠틸돈나",
+      "site": "crank",
+      "role": "완력 동력 발전소 1호 (핸들 조작)",
+      "earAccSide": "left",
+      "defaultOutfit": "jersey",
+      "prop": "wheel",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1440,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1464,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1488,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1512,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "ryan": {
+      "index": 16,
+      "name": "메지로 라이언",
+      "site": "crank",
+      "role": "완력 동력 발전소 2호 (근력 훈련)",
+      "earAccSide": "right",
+      "defaultOutfit": "jersey",
+      "prop": "barbell",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1536,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1560,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1584,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1608,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "akikawa": {
+      "index": 17,
+      "name": "아키카와 이사장",
+      "site": "monument",
+      "role": "황금 당근 기념비 제막식",
+      "earAccSide": null,
+      "defaultOutfit": "uniform",
+      "prop": "fan",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1632,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1656,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1680,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1704,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "mcqueen": {
+      "index": 18,
+      "name": "메지로 맥퀸",
+      "site": "fever",
+      "role": "당근 파르페 품평 (스위츠 방문)",
+      "earAccSide": "right",
+      "defaultOutfit": "uniform",
+      "prop": "parfait",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1728,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1752,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1776,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1800,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "kraft": {
+      "index": 19,
+      "name": "라인 크라프트",
+      "site": "fever",
+      "role": "피버 방문자 2호 (유성 티아라)",
+      "earAccSide": "left",
+      "defaultOutfit": "uniform",
+      "prop": "starribbon",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1824,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1848,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1872,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1896,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "still": {
+      "index": 20,
+      "name": "스틸 인 러브",
+      "site": "fever",
+      "role": "피버 방문자 3호 (붉은 장미 베일)",
+      "earAccSide": "left",
+      "defaultOutfit": "uniform",
+      "prop": "rose",
+      "directions": {
+        "SE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              17,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1920,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              18,
+              15
+            ]
+          }
+        ],
+        "SW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              15
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              16
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              17
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              6,
+              18
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1944,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              5,
+              15
+            ]
+          }
+        ],
+        "NE": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1968,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              16,
+              15
+            ]
+          }
+        ],
+        "NW": [
+          {
+            "frame": "idle_0",
+            "motion": "idle",
+            "x": 0,
+            "y": 1992,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "walk_0",
+            "motion": "walk",
+            "x": 24,
+            "y": 1992,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "walk_1",
+            "motion": "walk",
+            "x": 48,
+            "y": 1992,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_0",
+            "motion": "work",
+            "x": 72,
+            "y": 1992,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              15
+            ]
+          },
+          {
+            "frame": "work_1",
+            "motion": "work",
+            "x": 96,
+            "y": 1992,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              16
+            ]
+          },
+          {
+            "frame": "handle_0",
+            "motion": "handle",
+            "x": 120,
+            "y": 1992,
+            "w": 24,
+            "h": 24,
+            "footAnchor": [
+              12,
+              22
+            ],
+            "handAnchor": [
+              7,
+              14
+            ]
+          },
+          {
+            "frame": "handle_1",
+            "motion": "handle",
+            "x": 144,
+            "y": 1992,
             "w": 24,
             "h": 24,
             "footAnchor": [

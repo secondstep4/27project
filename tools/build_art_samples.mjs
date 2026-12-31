@@ -1,4 +1,4 @@
-// 27project [05] 아트 W08 · 24x24 5레이어 2차 창작 8인 픽셀아트 생성기
+// 27project [05] 아트 W08 · 24x24 5레이어 2차 창작 픽셀아트 생성기
 // 외부 패키지 없이 Node 내장 zlib로 투명 PNG와 앵커 메타데이터 JSON을 생성한다.
 
 import fs from 'node:fs'
@@ -170,8 +170,7 @@ const PAL = {
   woodDark: '#87482c'
 }
 
-// --- 초반 5시설 + 피버 1종 = 총 8인 2차 창작 라인업 ---
-// 순서(index 0..7)가 런타임 kind 번호와 1:1로 연결된다.
+// 순서가 런타임 kind 번호와 1:1로 연결된다.
 const CHARACTERS = {
   spe: {
     id: 'spe',
@@ -382,6 +381,71 @@ const CHARACTERS = {
     accStyle: 'ribbon',
     accMain: '#383040',
     accSub: '#e0b338'
+  },
+  fine: {
+    id: 'fine', name: '파인 모션', site: 'kitchen', role: '특식 조리실 1호 (국물 시식)',
+    earAccSide: 'left', defaultOutfit: 'apron', prop: 'bowl',
+    hair: '#ac6343', hairHi: '#e09058', hairDark: '#74402b', eye: '#328050',
+    hairStyle: 'wavy', tailStyle: 'long', accStyle: 'crown', accMain: '#ffd857', accSub: '#26be76'
+  },
+  bono: {
+    id: 'bono', name: '히시 아케보노', site: 'kitchen', role: '특식 조리실 2호 (대형 솥 담당)',
+    earAccSide: 'right', defaultOutfit: 'apron', prop: 'ladle',
+    hair: '#613d35', hairHi: '#95604b', hairDark: '#472636', eye: '#bc375f',
+    hairStyle: 'fluffy', tailStyle: 'full', accStyle: 'ribbon', accMain: '#ff5477', accSub: '#fff3a2'
+  },
+  light: {
+    id: 'light', name: '칼스톤 라이트 오', site: 'express', role: '직선 특급 물류소 1호 (직송)',
+    earAccSide: 'right', defaultOutfit: 'jersey', prop: 'parcel',
+    hair: '#292a42', hairHi: '#53648c', hairDark: '#1c1834', eye: '#49c4e8',
+    hairStyle: 'long', tailStyle: 'long', hasBlaze: true, accStyle: 'clip', accMain: '#38bbee', accSub: '#fff1a9'
+  },
+  curren: {
+    id: 'curren', name: '카렌짱', site: 'express', role: '직선 특급 물류소 2호 (홍보)',
+    earAccSide: 'left', defaultOutfit: 'uniform', prop: 'phone',
+    hair: '#d9d3db', hairHi: '#fffbf7', hairDark: '#928697', eye: '#b5345c',
+    hairStyle: 'bob', tailStyle: 'short', accStyle: 'ribbon', accMain: '#ee2846', accSub: '#faf6fb'
+  },
+  gentildonna: {
+    id: 'gentildonna', name: '젠틸돈나', site: 'crank', role: '완력 동력 발전소 1호 (핸들 조작)',
+    earAccSide: 'left', defaultOutfit: 'jersey', prop: 'wheel',
+    hair: '#803331', hairHi: '#bc5242', hairDark: '#4a1c31', eye: '#a32242',
+    hairStyle: 'wavy', tailStyle: 'full', accStyle: 'hat', accMain: '#411d38', accSub: '#ff453e'
+  },
+  ryan: {
+    id: 'ryan', name: '메지로 라이언', site: 'crank', role: '완력 동력 발전소 2호 (근력 훈련)',
+    earAccSide: 'right', defaultOutfit: 'jersey', prop: 'barbell',
+    hair: '#794b46', hairHi: '#be896b', hairDark: '#482f37', eye: '#4076a4',
+    hairStyle: 'bob', tailStyle: 'short', hasBlaze: true, accStyle: 'diamond', accMain: '#49bfbc', accSub: '#fff7d6'
+  },
+  akikawa: {
+    id: 'akikawa', name: '아키카와 이사장', site: 'monument', role: '황금 당근 기념비 제막식',
+    earAccSide: null, defaultOutfit: 'uniform', prop: 'fan',
+    hair: '#e7892d', hairHi: '#ffbf57', hairDark: '#a9441e', eye: '#409dcc',
+    hairStyle: 'long', tailStyle: 'none', accStyle: 'catHat', accMain: '#fff7da', accSub: '#4d96c5'
+  },
+  mcqueen: {
+    id: 'mcqueen', name: '메지로 맥퀸', site: 'fever', role: '당근 파르페 품평 (스위츠 방문)',
+    earAccSide: 'right', defaultOutfit: 'uniform', prop: 'parfait',
+    hair: '#cdc0de', hairHi: '#f3edfc', hairDark: '#8b7da6', eye: '#6d57a8',
+    hairStyle: 'long', tailStyle: 'long', accStyle: 'ribbon', accMain: '#47a89a', accSub: '#ffd54a',
+    fever: true
+  },
+  kraft: {
+    id: 'kraft', name: '라인 크라프트', site: 'fever', role: '피버 방문자 2호 (유성 티아라)',
+    earAccSide: 'left', defaultOutfit: 'uniform', prop: 'starribbon',
+    hair: '#784634', hairHi: '#ad6f55', hairDark: '#4a281e', eye: '#359e5a',
+    hasBlaze: true, hairStyle: 'kraft', tailStyle: 'short',
+    accStyle: 'star', accMain: '#ffd54a', accSub: '#6bd1f5',
+    fever: true
+  },
+  still: {
+    id: 'still', name: '스틸 인 러브', site: 'fever', role: '피버 방문자 3호 (붉은 장미 베일)',
+    earAccSide: 'left', defaultOutfit: 'uniform', prop: 'rose',
+    hair: '#94624c', hairHi: '#c7947b', hairDark: '#5e382a', eye: '#c93648',
+    hasBlaze: true, hairStyle: 'long', tailStyle: 'long',
+    accStyle: 'veil', accMain: '#fcfbff', accSub: '#c93648',
+    fever: true
   }
 }
 
@@ -478,6 +542,7 @@ function getHandAnchor(dir, frame) {
 
 function drawTailLayer(char, baseDir, frame) {
   const s = new Surface(24, 24)
+  if (char.tailStyle === 'none') return s
   const isBack = baseDir === 'NE'
   const wag = (frame.motion === 'walk' || frame.motion === 'work') ? (frame.step ? 1 : -1) : 0
   const by = frame.bobY
@@ -799,8 +864,10 @@ function drawHairAndEarsLayer(char, baseDir, frame) {
     w: PAL.white
   }
 
-  // 말귀
-  if (!isBack) {
+  // 이사장의 고양이 모자는 액세서리 레이어에서 합성한다.
+  if (!char.earAccSide) {
+    s.rect(8, 3 + by, 8, 1, PAL.ink)
+  } else if (!isBack) {
     s.ascii(6, 1 + by, [
       '.##......##.',
       '#H#......#H#',
@@ -876,6 +943,22 @@ function drawHairAndEarsLayer(char, baseDir, frame) {
         '#HH#........#HH#',
         '.##..........##.'
       ], p)
+    } else if (char.hairStyle === 'kraft') {
+      // 라인 크라프트풍 밤색 단발 + 번개 바보털 + 사이드 미니 경단
+      s.ascii(4, 4 + by, [
+        '..############..',
+        '.#HHHHHHHHHHHH#.',
+        '#HHhhHHHHHHhhHH#',
+        '#HHHHHHHHHHHHHH#',
+        '#HHH..HHHH..HHH#',
+        '#HHd........dHH#',
+        '#HHd........dHH#',
+        '.#H#........#H#.',
+        '..#..........#..'
+      ], p)
+      // 상단 번개 삐침머리(바보털)
+      s.px(11, 2 + by, PAL.ink); s.px(12, 2 + by, char.hairHi)
+      s.px(11, 3 + by, char.hair); s.px(13, 3 + by, PAL.ink)
     } else {
       s.ascii(4, 4 + by, [
         '..############..',
@@ -963,7 +1046,25 @@ function drawEarAccessoryLayer(char, dir, frame) {
   const x = onScreenLeft ? 4 : 15
   const y = 3 + by
 
-  if (char.accStyle === 'diamond') {
+  if (char.accStyle === 'catHat') {
+    s.ascii(3, 1 + by, [
+      '...##........##...',
+      '..#mm########mm#..',
+      '..#mmmmmmmmmmmm#..',
+      '.#ssssssssssssss#.',
+      '#mmmmmmmmmmmmmmmm#',
+      '.################.'
+    ], p)
+    if (!isBack) {
+      s.ascii(6, 8 + by, [
+        '############',
+        '.#shh##shh#.',
+        '.####..####.'
+      ], { '#': PAL.ink, s: '#78e1e1', h: '#3e4759' })
+    }
+  } else if (char.accStyle === 'crown') {
+    s.ascii(x, y - 1, ['#.#.#', '#mmm#', '#msm#', '.###.'], p)
+  } else if (char.accStyle === 'diamond') {
     s.ascii(x, y, [
       '.#m#.',
       '#msm#',
@@ -985,6 +1086,33 @@ function drawEarAccessoryLayer(char, dir, frame) {
       '#msm#',
       '.###.'
     ], p)
+  } else if (char.accStyle === 'star') {
+    // 라인 크라프트풍 유성(별똥별) 귀 장식 + 사이드 링 포인트
+    s.ascii(x, y - 1, [
+      '..#..',
+      '#msm#',
+      '.#m#.',
+      '#s.s#'
+    ], p)
+  } else if (char.accStyle === 'veil') {
+    // 스틸 인 러브풍 하얀 레이스 베일 + 좌측 귀 진홍빛 리본
+    s.ascii(6, 2 + by, [
+      '.##########.',
+      '#mmmmmmmmmm#',
+      '#mm######mm#'
+    ], { '#': '#d9d0e0', m: char.accMain })
+    if (isBack) {
+      s.ascii(6, 5 + by, [
+        '#m........m#',
+        '#m........m#',
+        '.#m......m#.'
+      ], { '#': '#d9d0e0', m: char.accMain })
+    }
+    s.ascii(x, y, [
+      '#s#s#',
+      '#sms#',
+      '.###.'
+    ], p)
   } else if (char.accStyle === 'clip') {
     // 아그네스 타키온풍 심플 핀
     s.ascii(x, y, [
@@ -1002,9 +1130,26 @@ function drawEarAccessoryLayer(char, dir, frame) {
   return s
 }
 
-function drawProp(type) {
+function drawProp(type, step = 0) {
   const s = new Surface(10, 10)
-  if (type === 'carrot') {
+  const p = { '#': PAL.ink, w: PAL.white, y: PAL.carrotHi, r: '#e64549', b: '#69cdef', g: '#68819c', d: '#3f465b' }
+  if (type === 'bowl') {
+    s.ascii(0, 1, ['..w..w....', '...w..w...', '.########.', '#yrryyyry#', '#wwwwwwww#', '.#bbbbbb#.', '..#wwww#..', '...####...'], p)
+  } else if (type === 'ladle') {
+    s.ascii(1, 0, ['......##', '.....#w#', '....#g#.', '...#g#..', '..#g#...', '.#####..', '#wgggg#.', '.#ggg#..', '..###...'], p)
+  } else if (type === 'parcel') {
+    s.ascii(0, 1, ['.########.', '#bbbyybbb#', '#wwwwrwww#', '#wrrrrrww#', '#wwwwrwww#', '#bbbbybbb#', '#bbbbbbbb#', '.########.'], p)
+  } else if (type === 'phone') {
+    s.ascii(2, 0, ['.####.', '#rrrr#', '#rwwr#', '#wbww#', '#wwbw#', '#rwwr#', '#ryyr#', '.####.'], p)
+  } else if (type === 'wheel') {
+    s.ascii(1, 1, ['..####..', '.#yyyy#.', '#y#..#y#', '#y.gg.y#', '#y.gg.y#', '#y#..#y#', '.#yyyy#.', '..####..'], p)
+  } else if (type === 'barbell') {
+    s.ascii(0, 2, ['.##....##.', '#gg#..#gg#', '#gd####gd#', '#gdwwwwgd#', '#gd####gd#', '#gg#..#gg#', '.##....##.'], p)
+  } else if (type === 'fan') {
+    s.ascii(0, 1, step
+      ? ['..######..', '.#rrrrrr#.', '#yywwwwyy#', '#ywwrrwwy#', '.#ywwwwy#.', '..#yyyy#..', '...#gg#...', '....##....']
+      : ['..##......', '..#r#.....', '..#ry#....', '...#wy#...', '...#wy#...', '....#y#...', '....#g#...', '.....##...'], p)
+  } else if (type === 'carrot') {
     s.ascii(1, 1, [
       '....##..',
       '...#ll#.',
@@ -1079,6 +1224,42 @@ function drawProp(type) {
       '.#rwwr#.',
       '..####..'
     ], { '#': PAL.ink, r: '#e03c4b', w: '#fcfbff' })
+  } else if (type === 'parfait') {
+    // 메지로 맥퀸용 당근 파르페
+    s.ascii(1, 0, [
+      '...##...',
+      '..#gg#..',
+      '.#woow#.',
+      '.#wwww#.',
+      '.#oooo#.',
+      '..#cc#..',
+      '...##...',
+      '..####..'
+    ], { '#': PAL.ink, g: PAL.leafHi, w: '#fcfbff', o: PAL.carrot, c: '#8cdde3' })
+  } else if (type === 'starribbon') {
+    // 라인 크라프트용 황금 유성 리본 지휘봉
+    s.ascii(1, 0, [
+      '...##...',
+      '.##yy##.',
+      '.#ywyy#.',
+      '..#bb#..',
+      '..#bb#..',
+      '...##...',
+      '...#w#..',
+      '...##...'
+    ], { '#': PAL.ink, y: '#ffd54a', w: '#fcfbff', b: '#6bd1f5' })
+  } else if (type === 'rose') {
+    // 스틸 인 러브용 진홍빛 장미
+    s.ascii(1, 0, [
+      '..####..',
+      '.#rrrr#.',
+      '.#rddr#.',
+      '..####..',
+      '..#gg#..',
+      '...#g#..',
+      '..#lg#..',
+      '...##...'
+    ], { '#': PAL.ink, r: '#e0364a', d: '#8c1a2b', g: PAL.leaf, l: PAL.leafHi })
   }
   return s
 }
@@ -1106,17 +1287,7 @@ function composeCharacter(char, outfit, dir, frame, propType = null) {
 
   if (propType) {
     const [hx, hy] = getHandAnchor(dir, frame)
-    final.blit(drawProp(propType), hx - 4, hy - 5)
-  }
-
-  if (char.fever) {
-    const sx = frame.step ? 20 : 19
-    const sy = frame.step ? 2 : 3
-    final.px(sx, sy, PAL.white)
-    final.px(sx - 1, sy, '#ffe770')
-    final.px(sx + 1, sy, '#ffe770')
-    final.px(sx, sy - 1, '#ffe770')
-    final.px(sx, sy + 1, '#ffe770')
+    final.blit(drawProp(propType, frame.step), hx - 4, hy - 5)
   }
 
   return final
@@ -1210,7 +1381,7 @@ function buildAll() {
   const charList = Object.values(CHARACTERS)
   const outfitList = Object.values(OUTFITS)
 
-  // 1) 전체 8캐릭터 × 4방향 × 7프레임 통합 스프라이트 시트 (168 × 768)
+  // 1) 전체 캐릭터 × 4방향 × 7프레임 통합 스프라이트 시트
   const sheetW = FRAMES.length * 24
   const sheetH = charList.length * DIRS.length * 24
   const charSheet = new Surface(sheetW, sheetH)
@@ -1249,6 +1420,19 @@ function buildAll() {
     })
   })
   charSheet.save(path.join(OUT_DIR, 'sheet_characters_24x24.png'))
+  // 피버 후보 단독 스프라이트(assets/sprites/mcqueen.png · kraft.png · still.png) 갱신
+  if (CHARACTERS.mcqueen) {
+    composeCharacter(CHARACTERS.mcqueen, OUTFITS.uniform, 'SE', FRAMES[5], 'parfait')
+      .save(path.join(ROOT, 'assets', 'sprites', 'mcqueen.png'))
+  }
+  if (CHARACTERS.kraft) {
+    composeCharacter(CHARACTERS.kraft, OUTFITS.uniform, 'SE', FRAMES[5], 'starribbon')
+      .save(path.join(ROOT, 'assets', 'sprites', 'kraft.png'))
+  }
+  if (CHARACTERS.still) {
+    composeCharacter(CHARACTERS.still, OUTFITS.uniform, 'SE', FRAMES[5], 'rose')
+      .save(path.join(ROOT, 'assets', 'sprites', 'still.png'))
+  }
 
   // 2) 5레이어 분해 + 의상 4종(교복·체육복·앞치마·가운) 시트
   const layerSheet = new Surface(6 * 24, 5 * 24)
@@ -1282,15 +1466,16 @@ function buildAll() {
   propSheet.blit(drawTreeSample(), 110, 4)
   propSheet.save(path.join(OUT_DIR, 'sheet_tiles_props.png'))
 
-  // 4) 11인 전체 통합 검수 보드 (260 × 278, 4배 확대)
-  const board = new Surface(260, 278)
+  // 4) 상단에 전원, 하단에 3열로 방향별·소품 포즈를 담는다.
+  const rows = Math.ceil(charList.length / 3)
+  const board = new Surface(44 + charList.length * 20, 86 + rows * 32)
   board.fill('#f7f2e3')
 
-  // 상단: 11인 전원 잔디/밭 실전 배치 + 현행 14x16 비교
-  board.rect(6, 6, 248, 60, PAL.grass)
-  board.rect(6, 6, 248, 2, PAL.grassDark)
-  board.rect(6, 64, 248, 2, PAL.grassDark)
-  for (let gx = 0; gx < 6; gx++) {
+  // 상단 잔디/밭 실전 배치 + 기존 14x16 비교
+  board.rect(6, 6, board.width - 12, 60, PAL.grass)
+  board.rect(6, 6, board.width - 12, 2, PAL.grassDark)
+  board.rect(6, 64, board.width - 12, 2, PAL.grassDark)
+  for (let gx = 0; gx < 12; gx++) {
     for (let gy = 0; gy < 2; gy++) {
       const tx = 40 + (gx - gy) * 16 + gx * 8
       const ty = 22 + gy * 10
@@ -1309,25 +1494,19 @@ function buildAll() {
     board.blit(composeCharacter(ch, out, idx === 7 ? 'SW' : 'SE', fr, pr), x, y)
   })
 
-  // 하단: 11인 × 4방향 + 소품 포즈 (좌 6명, 우 5명)
-  for (let py = 72; py < 272; py += 4) {
-    for (let px = 6; px < 254; px += 4) {
+  for (let py = 72; py < board.height - 6; py += 4) {
+    for (let px = 6; px < board.width - 6; px += 4) {
       board.rect(px, py, 4, 4, ((px + py) / 4) % 2 ? '#e9e4d5' : '#f4f0e4')
     }
   }
-  charList.slice(0, 6).forEach((ch, r) => {
+  charList.forEach((ch, i) => {
+    const x = 12 + Math.floor(i / rows) * 128
+    const y = 76 + (i % rows) * 32
     const out = OUTFITS[ch.defaultOutfit]
     DIRS.forEach((d, c) => {
-      board.blit(composeCharacter(ch, out, d, idle), 8 + c * 24, 74 + r * 32)
+      board.blit(composeCharacter(ch, out, d, idle), x + c * 24, y)
     })
-    board.blit(composeCharacter(ch, out, 'SE', FRAMES[5], ch.prop), 104, 74 + r * 32)
-  })
-  charList.slice(6, 11).forEach((ch, r) => {
-    const out = OUTFITS[ch.defaultOutfit]
-    DIRS.forEach((d, c) => {
-      board.blit(composeCharacter(ch, out, d, idle), 132 + c * 24, 74 + r * 32)
-    })
-    board.blit(composeCharacter(ch, out, 'SE', FRAMES[5], ch.prop), 228, 74 + r * 32)
+    board.blit(composeCharacter(ch, out, 'SE', FRAMES[6], ch.prop), x + 96, y)
   })
 
   board.save(path.join(OUT_DIR, 'preview_board_1x.png'))
@@ -1336,7 +1515,7 @@ function buildAll() {
   // 5) W08 메타데이터 JSON 저장
   const metadata = {
     schema: '27project-art-sample-v3',
-    created: '2026-12-30',
+    created: '2026-12-31',
     rightsPolicy: '우마무스메 2차 창작 독자 제작 픽셀아트 (공식 에셋 미사용)',
     cellSize: { width: 24, height: 24 },
     tileSize: { width: 32, height: 16 },
@@ -1362,7 +1541,7 @@ function buildAll() {
     characters: frameIndex
   }
   fs.writeFileSync(path.join(OUT_DIR, 'metadata.json'), JSON.stringify(metadata, null, 2) + '\n', 'utf8')
-  console.log('Generated 8-character pixel-art PNGs & metadata in:', OUT_DIR)
+  console.log('Generated', charList.length, 'character pixel-art PNGs & metadata in:', OUT_DIR)
 }
 
 buildAll()
