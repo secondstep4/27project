@@ -45,7 +45,7 @@ test('밭 없이 가판대만 산 경우에도 연구 첫 공개 조건을 진�
   const state = start()
   state.life = 0 // 회차 도입 전 저장 규칙
   state.revenue = state.gold = catalog.shelf.goal
-  state.introduced.push('sales', 'power')
+  state.introduced.push('sales', 'farm', 'power')
   assert.ok(buy(state, stand))
   assert.equal(pendingGuide(state), 'lab')
   assert.equal(available(state, hoe), false)
@@ -78,20 +78,22 @@ test('연속 판매와 정산 판매는 같은 설비에서 20분간 누적 수�
   }
 })
 
-test('첫 구매 안내는 선행 시설과 현재 잔액을 확인한다', () => {
+test('첫 구매 안내는 판매 → 생산 → 발전 → 연구 순으로 선행 시설과 현재 잔액을 확인한다', () => {
   const state = start()
   state.life = 0 // 기존 연구 및 시설 규칙
   assert.equal(pendingGuide(state), undefined)
   state.revenue = state.gold = 900
   assert.equal(pendingGuide(state), 'sales')
   state.introduced.push('sales')
+  assert.equal(pendingGuide(state), 'farm')
+  state.introduced.push('farm')
   assert.equal(pendingGuide(state), 'power')
   assert.ok(buy(state, field))
   assert.equal(pendingGuide(state), 'lab')
   state.introduced.push('boost')
   const resumed = restore(JSON.stringify(state))
   assert.equal(pendingGuide(resumed), 'power')
-  assert.deepEqual(resumed.introduced, ['sales','lab'])
+  assert.deepEqual(resumed.introduced, ['sales','farm','lab'])
   resumed.introduced.push('power')
   assert.equal(pendingGuide(restore(JSON.stringify(resumed))), undefined)
 })

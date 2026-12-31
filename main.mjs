@@ -102,7 +102,7 @@ dialog.addEventListener('click', event => {
   if (outside) dialog.close()
 })
 
-$('#firstSale').textContent = '당근이 ' + state.period + '초마다 한꺼번에 팔려요. 한 개에 ' + carrot.price + '골드예요.'
+$('#firstSale').textContent = '당근은 ' + state.period + '초마다 팔려요(기본 1개/초). 먼저 아래 교내 가판대(' + catalog.stand.cost.gold + 'G)를 사면 수익이 4배로 뛰어요!'
 
 function salesDetails() {
   const rows = salesByProduct(state)
@@ -349,7 +349,7 @@ function panel(open) {
   renderShop(true)
 }
 
-let selected = testRun && state.owned.menu ? 'special' : needsPotion(state) ? 'lab' : 'farm'
+let selected = testRun && state.owned.menu ? 'special' : needsPotion(state) ? 'lab' : (!state.owned.stand && !state.owned.field && state.life === 1 ? 'sales' : 'farm')
 const guide = $('#guide')
 let guiding
 function showGuide() {
@@ -514,7 +514,7 @@ function renderShop(force = false, shopRate = rates(state)) {
     const scroll = $('.scroll')
     const top = scroll.scrollTop
     lastShop = key
-    $('#starter').hidden = selected !== 'farm' || state.made > 0 || open.length > 0
+    $('#starter').hidden = selected !== 'sales' || state.owned.stand > 0 || state.life >= 2
     $('#potionGuide').hidden = !needsPotion(state) || selected !== 'lab'
     $('#labGuide').hidden = selected !== 'lab' || needsPotion(state)
     $('#labGuide').textContent = state.life === 1

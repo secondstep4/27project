@@ -138,14 +138,18 @@ export const observations = {
 export const groups = { farm: '생산', sales: '판매', power: '발전', lab: '연구', special: '특산' }
 
 export const guides = {
-  sales: '등굣길 첫 손님 도착! 판매 탭에서 교내 가판대를 사면 한 번에 더 많이 팔아요.',
+  sales: '등굣길 첫 손님 도착! 먼저 판매 탭에서 교내 가판대(15G)를 사면 초당 판매량이 4배로 뛰어요.',
+  farm: '판매 창구가 넓어졌어요! 이제 생산 탭에서 수확 장갑이나 당근밭을 사서 재고를 빠르게 채워 보세요.',
   power: '온실과 조리실, 물류소는 가동 중에 전기를 써요. 발전소를 사면 남는 전기를 비축할 수 있어요.',
   lab: '연구 탭에서 골드로 시설과 출하 방식을 개선해요. 타키온의 물약과 연구 포인트는 다음 지구에서 만나요.'
 }
 
 // 상품의 goal은 이전 버전의 성장 시뮬레이션 대조용이다. 실제 구매는 cost와 선행 품목에 따른다.
-// v0.4 기하급수적 밸런스: 중후반 비용을 크게 높이는 대신 ×20 ~ ×2,000 초대형 배율로 인플레이션 쾌감을 극대화한다.
+// 초반 기본 판매 한도(1개/초) 병목을 먼저 풀도록 교내 가판대(15G)를 첫 추천 상품으로 배치한다.
 export const items = [
+  { id: 'stand', group: 'sales', name: '교내 가판대', goal: 1, cost: { gold: 15 }, growth: 1.42,
+    sales: 3, art: 1, hint: '등굣길에 손님이 몰려요. 먼저 판매 창구부터 넓혀 보세요!', after: '첫 손님이 당근을 받아 갔어요. 이제 초당 4개씩 팔려 수익이 4배로 뜁니다!',
+    description: '쌓아 둔 당근을 등교 시간에 함께 팝니다. 초반 첫 구매로 가장 효율적입니다.' },
   { id: 'gloves', group: 'farm', name: '두 손 가득 수확 장갑', goal: 1, cost: { gold: 20 }, levels: 5, levelFactor: 4,
     clickBonus: 1, notes: [
       '긴 잎을 놓치지 않도록 손바닥에 고무를 덧댄 장갑입니다. 직접 수확할 때마다 한 개씩 더 잡혀요.',
@@ -158,9 +162,6 @@ export const items = [
   { id: 'field', group: 'farm', name: '당근밭', goal: 1, cost: { gold: 40 }, growth: 1.38,
     production: 1.5, art: 0, hint: '밭을 돌볼 일손이 필요해요.', after: '첫 이랑에서 당근이 올라왔어요. 자리를 비워도 수확은 계속돼요.',
     description: '일꾼이 당근을 자동으로 재배합니다.' },
-  { id: 'stand', group: 'sales', name: '교내 가판대', goal: 40, cost: { gold: 55 }, growth: 1.42,
-    sales: 3, art: 1, hint: '등굣길에 손님이 몰려요.', after: '첫 손님이 당근을 받아 갔어요. 남은 재고도 다음 출하에 함께 내놓습니다.',
-    description: '쌓아 둔 당근도 등교 시간에 함께 팝니다.' },
   // studyCost는 환생 후 설비 연구비(R)다. 첫 지구와 구버전은 gold 비용을 적용한다.
   // v0.5~v0.7 밈 연구: R 획득은 귀하게, 연구마다 고유 메커니즘(시너지·대길·기적·할인·클릭 스케일 등), 환생 시 전액 환급!
   { id: 'hoe', group: 'lab', studyCost: 8, name: '땅 씨가 목마르대', goal: 105, cost: { gold: 95 },
