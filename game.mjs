@@ -411,8 +411,11 @@ export function discover(state, guest = feverGuest(state)) {
   return true
 }
 
-// 짧은 프레임을 더하며 생긴 미세한 오차로 정수 구매가 한 프레임 늦어지지 않게 한다.
+// 짧은 프레임을 더하며 생긴 미세한 오차를 정리하고, 극후반 Infinity 오버플로우로 저장이 깨지지 않게 상한을 둔다.
+const MAX_SAFE_STAT = 1e300
 function snap(value) {
+  if (!Number.isFinite(value) || value > MAX_SAFE_STAT) return MAX_SAFE_STAT
+  if (value < -MAX_SAFE_STAT) return -MAX_SAFE_STAT
   const nearest = Math.round(value)
   return Math.abs(value - nearest) < 1e-10 ? nearest : value
 }
