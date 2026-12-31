@@ -109,7 +109,7 @@ dialog.addEventListener('click', event => {
   if (outside) dialog.close()
 })
 
-$('#firstSale').textContent = '당근은 ' + state.period + '초마다 팔려요(기본 1개/초). 먼저 아래 교내 가판대(' + catalog.stand.cost.gold + 'G)를 사면 수익이 4배로 뛰어요!'
+$('#firstSale').textContent = '당근은 ' + state.period + '초마다 팔려요(기본 1개/초). 먼저 아래 교내 가판대(' + catalog.stand.cost.gold + 'G)로 판매 창구를 넓히고 직접 수확해 보세요!'
 
 function salesDetails() {
   const rows = salesByProduct(state)
@@ -356,7 +356,7 @@ function panel(open) {
   renderShop(true)
 }
 
-let selected = testRun && state.owned.menu ? 'special' : needsPotion(state) ? 'lab' : (!state.owned.stand && !state.owned.field && state.life === 1 ? 'sales' : 'farm')
+let selected = testRun && state.owned.menu ? 'special' : needsPotion(state) ? 'lab' : (!state.owned.stand && state.life <= 1 ? 'sales' : 'farm')
 const guide = $('#guide')
 let guiding
 function showGuide() {

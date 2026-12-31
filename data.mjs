@@ -135,20 +135,20 @@ export const observations = {
   interval: 45, deliveryChance: 0.12, walkChance: 0.12,
   deliverySeconds: 3, walkSeconds: 12, directorGoal: 50000
 }
-export const groups = { farm: '생산', sales: '판매', power: '발전', lab: '연구', special: '특산' }
+export const groups = { sales: '판매', farm: '생산', power: '발전', lab: '연구', special: '특산' }
 
 export const guides = {
-  sales: '등굣길 첫 손님 도착! 먼저 판매 탭에서 교내 가판대(15G)를 사면 초당 판매량이 4배로 뛰어요.',
-  farm: '판매 창구가 넓어졌어요! 이제 생산 탭에서 수확 장갑이나 당근밭을 사서 재고를 빠르게 채워 보세요.',
+  sales: '등굣길 첫 손님 도착! 먼저 판매 탭에서 교내 가판대(10G)를 사면 초당 판매량이 4배로 뛰어요.',
+  farm: '판매 창구가 넓어졌어요! 이제 생산 탭에서 수확 장갑(20G)이나 당근밭(80G)으로 수확량을 늘려 보세요.',
   power: '온실과 조리실, 물류소는 가동 중에 전기를 써요. 발전소를 사면 남는 전기를 비축할 수 있어요.',
   lab: '연구 탭에서 골드로 시설과 출하 방식을 개선해요. 타키온의 물약과 연구 포인트는 다음 지구에서 만나요.'
 }
 
 // 상품의 goal은 이전 버전의 성장 시뮬레이션 대조용이다. 실제 구매는 cost와 선행 품목에 따른다.
-// 초반 기본 판매 한도(1개/초) 병목을 먼저 풀도록 교내 가판대(15G)를 첫 추천 상품으로 배치한다.
+// 초반 클릭 손맛과 판매 병목 해소를 위해 교내 가판대(10G) → 수확 장갑(20G) → 당근밭(80G) 순서로 유도한다.
 export const items = [
-  { id: 'stand', group: 'sales', name: '교내 가판대', goal: 1, cost: { gold: 15 }, growth: 1.42,
-    sales: 3, art: 1, hint: '등굣길에 손님이 몰려요. 먼저 판매 창구부터 넓혀 보세요!', after: '첫 손님이 당근을 받아 갔어요. 이제 초당 4개씩 팔려 수익이 4배로 뜁니다!',
+  { id: 'stand', group: 'sales', name: '교내 가판대', goal: 1, cost: { gold: 10 }, growth: 1.42,
+    sales: 3, art: 1, hint: '등굣길에 손님이 몰려요. 먼저 판매 창구부터 넓혀 보세요!', after: '첫 손님이 당근을 받아 갔어요. 이제 초당 4개씩 팔려 클릭 수익이 4배로 뜁니다!',
     description: '쌓아 둔 당근을 등교 시간에 함께 팝니다. 초반 첫 구매로 가장 효율적입니다.' },
   { id: 'gloves', group: 'farm', name: '두 손 가득 수확 장갑', goal: 1, cost: { gold: 20 }, levels: 5, levelFactor: 4,
     clickBonus: 1, notes: [
@@ -159,7 +159,7 @@ export const items = [
       '손가락 사이에 하나 더 끼웠어요. 장갑이 점점 늘어납니다.',
       '양손 가득 여섯 개! 장갑을 벗어도 손이 한동안 그 모양이에요.'
     ], description: '버튼을 한 번 누를 때마다 더 많이 수확합니다. 피버 보너스는 여기에 10개가 더해집니다.' },
-  { id: 'field', group: 'farm', name: '당근밭', goal: 1, cost: { gold: 40 }, growth: 1.38,
+  { id: 'field', group: 'farm', name: '당근밭', goal: 1, cost: { gold: 80 }, growth: 1.38,
     production: 1.5, art: 0, hint: '밭을 돌볼 일손이 필요해요.', after: '첫 이랑에서 당근이 올라왔어요. 자리를 비워도 수확은 계속돼요.',
     description: '일꾼이 당근을 자동으로 재배합니다.' },
   // studyCost는 환생 후 설비 연구비(R)다. 첫 지구와 구버전은 gold 비용을 적용한다.

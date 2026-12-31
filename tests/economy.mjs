@@ -136,7 +136,7 @@ test('재고는 구매에 쓸 수 없고 판매 대금이 첫 가격을 채우�
   assert.equal(state.gold, state.sold * carrot.price)
   assert.ok(available(state, field))
   assert.ok(!canBuy(state, field))
-  advance(state, Math.ceil(40 / saleInterval) * saleInterval - saleInterval)
+  advance(state, Math.ceil(field.cost.gold / saleInterval) * saleInterval - saleInterval)
   assert.ok(buy(state, field))
   assert.ok(!buy(state, field))
   assert.equal(state.gold, state.revenue - field.cost.gold)
