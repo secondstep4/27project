@@ -683,7 +683,7 @@ test('생산 탭의 수확 장갑은 직접 재배에만 적용되고 피버와 
   assert.throws(() => restore(JSON.stringify(saved)))
 })
 
-test('타키온 투자는 에너지만 기하급수적으로(×20) 일시 차감하고 단계마다 연구 속도를 2배씩 올린다', () => {
+test('타키온 투자는 에너지만 기하급수적으로(×10) 일시 차감하고 단계마다 연구 속도를 2.5배씩 올린다', () => {
   const s = start()
   const investment = catalog.tachyon
   s.revenue = study.goal

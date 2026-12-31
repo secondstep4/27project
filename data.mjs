@@ -195,9 +195,9 @@ export const items = [
   { id: 'division', group: 'lab', name: '타키온의 분열물약', goal: 900, cost: { research: 10 },
     hint: '연구실에서 똑같은 발소리가 들려요.', after: '출근부에 같은 이름이 나란히 적혔어요. 세 번째 담당자부터 복제 일꾼이 합류합니다.',
     description: '타키온이 건넨 물약입니다. 담당자가 두 명인 시설에 세 번째 일꾼을 붙이면 복제가 시작됩니다.' },
-  { id: 'tachyon', group: 'lab', name: '타키온에게 투자하기', goal: 900, cost: { energy: 500 }, levels: 8, levelFactor: 20,
-    researchFactor: 2, hint: '연구실 콘센트가 하나 더 필요하대요.',
-    description: '막대한 비축 에너지(단계당 ×20)를 쏟아부어 이번 회차의 초당 연구 속도를 2배씩 끌어올립니다.',
+  { id: 'tachyon', group: 'lab', name: '타키온에게 투자하기', goal: 900, cost: { energy: 150 }, levels: 8, levelFactor: 10,
+    researchFactor: 2.5, hint: '연구실 콘센트가 하나 더 필요하대요.',
+    description: '비축 에너지(단계당 ×10)를 쏟아부어 이번 회차의 초당 연구 속도를 2.5배씩 끌어올립니다.',
     notes: [
       '“비축한 에너지로 연구 시간을 사는 거지. 전기 요금은 보지 말게.”',
       '연구 노트에 전구 하나가 켜졌다. 발전소 계량기가 비명을 지른다.',
@@ -209,8 +209,8 @@ export const items = [
       '실험실 시계가 거꾸로 돌더니 방금 적힌 수식이 저절로 증명됐다.',
       '“완벽해! 이제 학원의 모든 콘센트가 내 논문을 위해 뛰고 있네!”'
     ] },
-  { id: 'multiverse', group: 'lab', name: '다차원 해석', goal: 900, cost: { research: 30 },
-    levels: 10, levelFactor: 2.5, permanent: true, multiverseFactor: 2,
+  { id: 'multiverse', group: 'lab', name: '다차원 해석', goal: 900, cost: { research: 20 },
+    levels: 10, levelFactor: 2.2, permanent: true, multiverseFactor: 2,
     hint: '타키온이 시계를 노려보며 수상한 차원 방정식을 적고 있어요…',
     description: '“잘 모르겠지만 도움이 될지도 모르지. 뭐, 운석이라도 떨어지지 않으면 쓸 일은 없을 테지만 말이야.” (환생 시 영구 각성 · 단계당 연구·전 능력 ×2 & 시작 자금 지원)',
     notes: [
@@ -389,7 +389,7 @@ export const items = [
     after: '학원 위에 작은 태양이 떠올랐습니다. 풍수 배치와 합쳐 태양광 발전량이 총 60,000배!',
     description: '풍수 집광 배치와 함께 쓰면 태양광 발전소의 기본 발전량이 총 60,000배가 됩니다.' }
 ]
-export const study = { goal: 900, rate: 0.08 }
+export const study = { goal: 900, rate: 0.25 }
 
 // 첫 지구부터 적용하는 플레이 시험값. 개발비는 첫 회차의 실제 결제 금액이다.
 export const rebirth = {
