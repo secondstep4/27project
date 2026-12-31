@@ -1,4 +1,4 @@
-import { items, carrot, menu, products, patrons, study, fever, news, eventNews, resources, saleInterval, lowPowerFloor, guides, rebirth } from './data.mjs'
+import { items, groups, carrot, menu, products, patrons, study, fever, news, eventNews, resources, saleInterval, lowPowerFloor, guides, rebirth } from './data.mjs'
 
 const itemMap = Object.fromEntries(items.map(item => [item.id, item]))
 
@@ -795,7 +795,8 @@ function restoreProducts(state) {
     sold += row.sold
     revenue = snap(revenue + row.revenue)
   }
-  if (sold !== state.mealsSold || revenue !== state.mealRevenue) throw Error('품목별 합계 오류')
+  if (sold !== state.mealsSold || Math.abs(revenue - state.mealRevenue) > 1e-4) throw Error('품목별 합계 오류')
+  state.mealRevenue = revenue
   state.productSales = book
 }
 
@@ -866,7 +867,7 @@ export function restore(raw) {
     (!legacyPeriod && state.period !== standardPeriod(state)) ||
     !Object.keys(start()).every(key =>
     ['seen', 'seenProducts', 'owned', 'introduced', 'newsLog', 'productSales'].includes(key) || valid(state[key])) ||
-    !Array.isArray(state.introduced) || !state.introduced.every(group => items.some(item => item.group === group)) ||
+    !Array.isArray(state.introduced) || !state.introduced.every(group => group in groups) ||
     !Array.isArray(state.seen) || !state.seen.every(known) ||
     !Array.isArray(state.seenProducts) || !state.seenProducts.every(knownProduct) ||
     !Array.isArray(state.newsLog) || !state.newsLog.every(knownNews) ||

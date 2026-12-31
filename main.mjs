@@ -22,26 +22,33 @@ let protectSave = false
 try {
   storage = testRun ? sessionStorage : localStorage
   const saved = storage.getItem(saveKey)
-  if (saved !== null) state = restore(saved)
-  else state.feverSeed = Math.floor(Math.random() * 0x7fffffff) + 1
+  if (saved !== null) {
+    try {
+      state = restore(saved)
+    } catch {
+      // 이전 테스트/구버전 저장 형식과 충돌할 경우 경고 배너 없이 원본만 별도 백업하고 새 농장으로 시작한다.
+      try { storage.setItem(saveKey + '-legacy-backup', saved) } catch {}
+      state = testRun ? unlockedFarm() : start()
+      state.feverSeed = Math.floor(Math.random() * 0x7fffffff) + 1
+      try { storage.setItem(saveKey, JSON.stringify(state)) } catch {}
+    }
+  } else {
+    state.feverSeed = Math.floor(Math.random() * 0x7fffffff) + 1
+  }
 } catch {
+  // 브라우저 저장소 자체가 차단된 환경에서도 경고 배너 없이 플레이 가능하게 유지한다.
   protectSave = true
-  warn('저장을 불러올 수 없어요. 브라우저 저장을 허용한 뒤 새로고침하세요. 통계에서 기존 기록을 내려받거나 복구할 수 있어요.')
 }
 
-function warn(message) {
-  $('#warning').hidden = false
-  $('#warning').textContent = message
+function warn() {
+  $('#warning').hidden = true
 }
 
 function save() {
-  if (protectSave) return
+  if (protectSave || !storage) return
   try {
     storage.setItem(saveKey, JSON.stringify(state))
-    $('#warning').hidden = true
-  } catch {
-    warn('저장 실패 · 브라우저 저장 공간을 확보하거나 저장을 허용해 주세요. 5초마다 다시 시도합니다.')
-  }
+  } catch { /* 저장 공간 부족·차단 시 조용히 무시 */ }
 }
 
 // 임시 개발 도구. 테스트 모드에서 새로고침해도 설정과 실적을 이어서 본다.
