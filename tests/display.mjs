@@ -31,6 +31,8 @@ test('표시가 같아도 시설 가격과 보유량은 원값으로 비교한�
   const field = items.find(item => item.id === 'field')
   const state = start()
   state.revenue = 1e8
+  state.life = 2
+  state.owned.division = 1
   state.owned.field = 33
   const { gold } = cost(state, field)
   state.gold = gold - 1

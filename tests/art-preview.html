@@ -135,12 +135,12 @@
   </div>
 
   <section class="card board-wrap" style="margin-bottom:18px">
-    <h2>3. 시설 4종(기본/강화 전후) · 호미 거치대 · 상점 전용 아이콘 12종</h2>
+    <h2>3. 시설 8종과 강화 부속 · 상점 아이콘 26종</h2>
     <img class="pixel" src="../assets/sprites/facilities_preview_2x.png" alt="시설 및 상점 아이콘 검수 보드">
   </section>
 
   <section class="card board-wrap">
-    <h2>4. 통합 비교 보드 (좌상: 14×16 vs 24×24 실전 배치 · 하단: 8인 4방향/소품)</h2>
+    <h2>4. 통합 비교 보드 (좌상: 14×16 vs 24×24 실전 배치 · 하단: 18인 4방향/소품)</h2>
     <img class="pixel" src="../assets/samples/preview_board_4x.png" alt="24x24 도트 비교 보드 4배 확대">
   </section>
 
@@ -193,7 +193,7 @@
           ctx.drawImage(sheet, entry.x, entry.y, entry.w, entry.h, dx, dy, entry.w * zoom, entry.h * zoom)
         })
       })
-      metaEl.textContent = `규격 ${meta.cellSize.width}×${meta.cellSize.height}px · 발 앵커 (12,22) · 현재 프레임: ${targetFrameId} (${mInfo.fps}fps) · 캐릭터: ${chars.map(c => c.name + '(' + (c.earAccSide === 'right' ? '우측귀' : '좌측귀') + ')').join(', ')}`
+      metaEl.textContent = `규격 ${meta.cellSize.width}×${meta.cellSize.height}px · 발 앵커 (12,22) · 현재 프레임: ${targetFrameId} (${mInfo.fps}fps) · 캐릭터: ${chars.map(c => c.name + '(' + (c.site === 'monument' ? '부채' : c.earAccSide === 'right' ? '우측귀' : '좌측귀') + ')').join(', ')}`
       requestAnimationFrame(render)
     }
     requestAnimationFrame(render)

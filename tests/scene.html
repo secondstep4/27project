@@ -5,7 +5,8 @@
 <canvas style="width:1080px;height:840px"></canvas>
 <pre>검사 중</pre>
 <script type="module">
-import { scene } from '../world.mjs'
+import { scene, observation } from '../world.mjs'
+import { observations, fever } from '../data.mjs'
 import { start, advance, rates, buy } from '../game.mjs'
 import { items } from '../data.mjs'
 
@@ -19,17 +20,60 @@ function check(condition, test) {
   }
 }
 const s = start()
-s.revenue = s.gold = 100000
+s.life = 0 // 연구 시점의 기존 일꾼 연속성과 구형 농장의 복제 규칙
+s.revenue = 10000
+s.gold = 100000
 s.energy = s.research = 1000
 const find = id => items.find(item => item.id === id)
 const worker = (x,y) => map.hit(
-  (Math.floor(canvas.width / 2) + x - map.camera) * canvas.clientWidth / canvas.width,
-  (Math.round(canvas.height * .52) + y) * canvas.clientHeight / canvas.height)
+  (map.originX + x - map.camera) * canvas.clientWidth / canvas.width,
+  (map.originY + y) * canvas.clientHeight / canvas.height)
 const pixel = (x,y) => canvas.getContext('2d').getImageData(
-  Math.floor(canvas.width / 2) + x - map.camera, Math.round(canvas.height * .52) + y, 1,1).data.join(',')
+  map.originX + x - map.camera, map.originY + y, 1,1).data.join(',')
 
-// 시작 시각을 고정해 구매 효과와 자연스러운 프레임 진행을 구분한다.
-function checkContinuity() {
+function checkGuests() {
+  const visit = start()
+  const appeared = new Set()
+  for (let slot = 0; slot < 3; slot++) {
+    visit.time = fever.start + slot * fever.interval + 5
+    map.render(visit)
+    const spot = map.feverSpot()
+    check(spot, '은신 피버 스팟 생성 #' + slot)
+    map.focusX(spot.x)
+    map.render(visit)
+    const guest = worker(spot.x, spot.y - 8)
+    check(guest?.fever && fever.guests.includes(guest.fever), '은신 피버 3교대 출현 #' + slot)
+    appeared.add(guest.fever)
+  }
+  check(appeared.size === 3, '3회 주기 내 마짱·라인 크라프트·스틸 인 러브 전원 출현')
+
+  const event = start()
+  event.owned.bike = 1
+  map.focus('field')
+  event.time = observations.interval * 5 + observations.deliverySeconds / 2
+  const before = JSON.stringify(event)
+  map.render(event)
+  map.focus('bike')
+  map.render(event)
+  const rider = worker(208, 61)
+  check(rider?.encounter?.site === 'bike', '배송 구간 중간 지점')
+  check(JSON.stringify(event) === before, '관찰 사건은 경제와 저장에 영향 없음')
+  event.time += observations.deliverySeconds / 2
+  map.render(event)
+  check(!rider.encounter, '3초 뒤 담당자 복귀')
+  event.time = observations.interval * 2 + observations.walkSeconds / 2
+  check(!observation(event), '이사장 관찰 해금 전')
+  event.revenue = observations.directorGoal
+  map.focus('field')
+  map.render(event)
+  const walk = worker(0, 52)
+  check(walk?.encounter?.site === 'monument' && walk.motion === 'handle', '기념비 없이 앞마당에서 부채 펼치기')
+  event.revenue = 0
+  event.owned.monument = 1
+  check(observation(event)?.site === 'monument', '기념비로도 산책 해금')
+}
+
+async function checkContinuity() {
   check(buy(s, find('stand')), '가판대 설치')
   s.time = 2.7 - 139 / 45 + 10.4
   map.render(s)
@@ -38,6 +82,7 @@ function checkContinuity() {
   const before = pose(original)
   const firstPath = original.path
   check(original.id === 'stand:0', '시설:순번 ID')
+  s.owned.division = 1
   const floor = pixel(-140, 45)
   check(floor !== '118,174,64,255', '길 위 불투명 바닥')
   for (const key of ['field','field','hoe','bike','sun','house','shelf','lamp','brand']) {
@@ -67,19 +112,132 @@ function checkContinuity() {
   s.owned.field++
   map.render(s)
   check(rates(s).production === production + 3, '표시 상한 초과 시 생산 유지')
-  // 피버 방문자(오구리 캡)는 지도 이동(camera 변경)에도 월드 좌표 (50,47)에 고정된다.
+  // 첫 동쪽 시설만 있는 넓은 화면에서도 월드 좌표가 지도와 함께 이동한다.
+  const wide = document.createElement('canvas')
+  wide.style.cssText = 'width:1600px;height:380px'
+  document.body.append(wide)
+  const panorama = scene(wide)
+  const early = start()
+  const extra = start()
+  extra.life = 2 // 이전 회차에서 초과 보유한 시설
+  extra.owned.stand = 5
+  extra.time = 12
+  map.render(extra)
+  function scanWorkers() {
+    const ids = new Set()
+    for (let i = 0; i < 24; i++) {
+      extra.time = 12 + i / 2
+      map.render(extra)
+      for (let y = -55; y <= 20; y += 5) {
+        for (let x = 86; x <= 192; x += 5) {
+          const actor = worker(x, y)
+          if (actor?.site === 'stand') ids.add(actor.id)
+        }
+      }
+    }
+    return ids
+  }
+  check(scanWorkers().size === 2, '분열 전 담당자별 1명')
+  extra.owned.division = 1
+  check(scanWorkers().size === 5, '분열 연구 뒤 기존 시설에 복제 인원 추가')
+  map.focus('field')
+  early.owned.stand = 1
+  early.time = 70
+  panorama.render(early)
+  panorama.drag(0, -96)
+  check(panorama.camera === 0, '시설이 한눈에 들어오면 빈 공간 이동 제한')
+  wide.style.cssText = 'width:490px;height:404px'
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  panorama.render(early)
+  panorama.drag(0, -5000)
+  panorama.render(early)
+  check(panorama.camera > 0 && panorama.camera === panorama.limit, '820×540 동쪽 끝')
+  panorama.drag(panorama.camera, 5000)
+  panorama.render(early)
+  check(panorama.camera === 0 && panorama.originX <= 160, '820×540 서쪽 끝')
+  wide.remove()
+  map.render(early)
+  const earlySpot = map.feverSpot()
+  check(earlySpot, '초반 피버 은신 스팟')
+  map.focusX(earlySpot.x)
+  map.render(early)
+  const guest = worker(earlySpot.x, earlySpot.y - 8)
+  check(guest?.fever, '초반 피버 출현')
+  map.drag(0, -96)
+  map.render(early)
+  check(map.camera > 0, '초반 화면에서 드래그 이동')
+  check(worker(earlySpot.x, earlySpot.y - 8) === guest, '드래그 뒤 같은 방문자')
+  check(!worker(earlySpot.x + map.camera, earlySpot.y - 8)?.fever, '이전 화면 위치 클릭 무효')
   s.time = 70
   map.drag(map.camera, 10000)
   map.render(s)
-  const feverBefore = worker(50, 40)
-  check(feverBefore && feverBefore.fever && feverBefore.x === 50, '피버 월드 좌표 출현')
+  const spot70 = map.feverSpot()
+  check(spot70, '피버 월드 스팟 생성')
+  map.focusX(spot70.x)
+  map.render(s)
+  const feverBefore = worker(spot70.x, spot70.y - 8)
+  check(feverBefore && feverBefore.fever && feverBefore.x === spot70.x, '피버 월드 좌표 출현')
   map.focus('house')
   map.render(s)
   check(map.camera > 0, '동쪽 이동 확인')
   const screenAtOldSpot = map.hit(
-    (Math.floor(canvas.width / 2) + 50) * canvas.clientWidth / canvas.width,
-    (Math.round(canvas.height * .52) + 40) * canvas.clientHeight / canvas.height)
+    (map.originX + spot70.x) * canvas.clientWidth / canvas.width,
+    (map.originY + spot70.y - 8) * canvas.clientHeight / canvas.height)
   check(!screenAtOldSpot || !screenAtOldSpot.fever, '지도 이동 시 피버 캐릭터 화면 고정 방지')
+  check(!worker(spot70.x, spot70.y - 8), '화면 밖 피버 클릭 무효')
+  map.focusX(spot70.x)
+  map.render(s)
+  check(worker(spot70.x, spot70.y - 8)?.fever, '유효 시간 안에 돌아오면 재표시')
+  s.time = 74
+  map.render(s)
+  const spot74 = map.feverSpot()
+  check(spot74 && (spot74.x !== spot70.x || spot74.y !== spot70.y), '은신 경로를 따라 이동하는 방문자')
+  check(worker(spot74.x, spot74.y - 8) === feverBefore, '이동 뒤에도 같은 방문자 개체')
+  s.time = 82.9
+  map.render(s)
+  const spotEnd = map.feverSpot()
+  check(spotEnd && worker(spotEnd.x, spotEnd.y - 8)?.fever, '출현 만료 직전')
+  s.time = 83
+  map.render(s)
+  check(!map.feverSpot() && !worker(spotEnd.x, spotEnd.y - 8)?.fever, '출현 시간 만료')
+  s.revenue = s.gold = 1000000
+  s.energy = 10000
+  for (const key of ['kitchen', 'express', 'crank', 'monument', 'plow', 'jumbo', 'rail', 'gear', 'pos', 'mirror', 'prism']) {
+    check(buy(s, find(key)), key + ' 중반 구매')
+    map.render(s)
+  }
+  for (const id of ['kitchen', 'express', 'crank']) {
+    check(buy(s, find(id)), id + ' 2호 구매')
+    map.render(s)
+    map.focus(id)
+    // 건물 뒤를 지나는 담당자는 앞쪽으로 돌아왔을 때 클릭할 수 있어야 한다.
+    const kinds = new Set()
+    for (let t = 0; t < 12 && kinds.size < 2; t++) {
+      advance(s, 1)
+      map.render(s)
+      for (let y = -46; y < 56; y += 5) {
+        for (let x = -60; x <= 60; x += 5) {
+          const actor = worker(map.camera + x, y)
+          if (actor?.site === id) kinds.add(actor.kind)
+        }
+      }
+    }
+    check(kinds.size === 2, id + ' 2인 담당자 클릭')
+  }
+  // 산책이 끝난 시각에 기념비의 기본 위치와 반응을 확인한다.
+  s.time = 120
+  map.focus('monument')
+  map.render(s)
+  const director = worker(1199, 17)
+  check(director?.site === 'monument' && director.kind === 17, '기념비 앞 이사장 클릭')
+  check(worker(1225, -5) === director, '기념비를 눌러도 이사장 반응')
+  director.fanUntil = s.time + 2
+  map.render(s)
+  check(director.motion === 'handle', '부채 펼치기')
+  advance(s, 2)
+  map.render(s)
+  check(director.motion === 'idle', '부채 접기')
+  checkGuests()
   output.textContent = 'PASS · ' + JSON.stringify({ before, floor, anchor, production })
 }
 requestAnimationFrame(checkContinuity)

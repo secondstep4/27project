@@ -40,6 +40,11 @@ export const icons = {
   ], colors),
   energy: sprite(['......###','.....#wy#','....#wy#','...#wy#','..#wyy###','.#yyyyyy#','###yyyb#','..#yyb#','..#yb#','.#yb#','.#b#','###'], colors),
   research: sprite(['...######...','...#wwww#...','....#ww#....','....#ww#....','...#w..w#...','..#wllllw#..','.#wlgllglw#.','#wlllllllgw#','#gggggggggg#','.##########.'], colors),
+  popularity: sprite([
+    '......##......','.....#wy#.....','.....#yy#.....','..####yy####..',
+    '.#wyyyyyyyyy#.','..#yywyyyyb#..','...#yyyyyb#...','...#yyyyyb#...',
+    '..#yyb##byy#..','..#yb#..#by#..','..###....###..'
+  ], colors),
   shop: sprite(['..##########..','.#rwwrrwwrrw#.','.#rwwrrwwrrw#.','#rrwwrrwwrrww#','#rrwwrrwwrrww#','.############.','.#y#......#y#.','.#y#......#y#.','.#y########y#.','.#oooooooooo#.','.#bbbbbbbbbb#.','.############.'], colors)
 }
 
@@ -77,7 +82,7 @@ function worker(kind, frame) {
 }
 export const workers = outfits.map((_, kind) => Array.from({ length: 4 }, (_, frame) => worker(kind, frame)))
 
-// W08/v0.2-1 24×24 2차 창작 11인 스프라이트 시트 & 캐릭터별 3종 대사 풀
+// 24×24 시트의 행 순서는 생성기와 동일하게 유지한다.
 export const roster = [
   { id: 'spe', name: '스페셜 위크', lines: [
     '스페셜 위크: 첫 줄은 수확 기록, 둘째 줄은 시식 기록이에요!',
@@ -115,9 +120,9 @@ export const roster = [
     '라이스 샤워: 물도 햇살도 적당하게… 라이스, 열심히 돌볼게요!'
   ] },
   { id: 'machan', name: '애스톤 마짱', lines: [
-    '애스톤 마짱 발견! “저를 기억해 주셨군요…!” (판매 단가 ×2)',
-    '애스톤 마짱 발견! “마스코트는 절대 잊히지 않아요!” (판매 단가 ×2)',
-    '애스톤 마짱 발견! “사진 한 장 남길까요? 찰칵!” (판매 단가 ×2)'
+    '애스톤 마짱: …찾아 주셨네요. 이대로 잊혀지는 줄만 알았어요.',
+    '애스톤 마짱: 잠깐 눈을 감았다 떴을 뿐인데, 밭이 이렇게 넓어졌군요…',
+    '애스톤 마짱: 기억해 주신 동안만큼은, 여기 조금 더 머물러도 될까요?'
   ] },
   { id: 'airgroove', name: '에어 그루브', lines: [
     '에어 그루브: 골드 쉽, 또 이상한 메뉴판을 붙였느냐…!',
@@ -133,6 +138,56 @@ export const roster = [
     '맨하탄 카페: 조용한 공터에서 마시는 커피가 제일 좋네요…',
     '맨하탄 카페: 타키온 씨… 또 이상한 스위치를 누르려는 건 아니죠?',
     '맨하탄 카페: 친구도… 여기 햇살이 따뜻하다고 하네요.'
+  ] },
+  { id: 'fine', name: '파인 모션', lines: [
+    '파인 모션: 면은 아직이에요. 오늘은 당근이 주인공이거든요!',
+    '파인 모션: 국물 한 숟갈만 맛봐 줄래요? 아직 여덟 냄비 남았어요.',
+    '파인 모션: 오늘 시식표는 별 다섯 개예요. 시식은 한 번 더 해도 되죠?'
+  ] },
+  { id: 'bono', name: '히시 아케보노', lines: [
+    '히시 아케보노: 이건 한 꼬집이야~ 양손 가득 한 꼬집!',
+    '히시 아케보노: 솥뚜껑을 열면 구름이 하나 더 생긴다니까~',
+    '히시 아케보노: 앞치마 주머니에 비상용 당근을 챙겼어~ 열두 개 정도?'
+  ] },
+  { id: 'light', name: '칼스톤 라이트 오', lines: [
+    '칼스톤 라이트 오: 이 상자는 모서리가 여덟 개. 모두 직선입니다.',
+    '칼스톤 라이트 오: 배송지를 이쪽으로 세 걸음만 옮겨 주십시오. 그럼 직선입니다.',
+    '칼스톤 라이트 오: 급합니다. 지평선도 살짝 휘어 있습니다.'
+  ] },
+  { id: 'curren', name: '카렌짱', lines: [
+    '카렌짱: 하트 모양 당근은 맨 위에. 상자를 열자마자 보이게♪',
+    '카렌짱: 사진 찍는 동안 주문서가 또 한 뼘 늘었네?',
+    '카렌짱: 배송 완료 사진에 당근이랑 나랑 같이 나왔어♪'
+  ] },
+  { id: 'gentildonna', name: '젠틸돈나', lines: [
+    '젠틸돈나: 살짝 잡았을 뿐인데… 여분의 손잡이가 있을까요?',
+    '젠틸돈나: 발전기가 제 속도를 따라올 때까지 기다려 드리죠.',
+    '젠틸돈나: 계기판 바늘이 멈췄군요. 끝까지 간 모양이에요.'
+  ] },
+  { id: 'ryan', name: '메지로 라이언', lines: [
+    '메지로 라이언: 마지막 한 세트! 저기 조리실 불이 들어왔어요!',
+    '메지로 라이언: 좌우 균형을 맞추려면 반대 손으로도 한 번 더!',
+    '메지로 라이언: 어제보다 두 바퀴 더 돌렸어요. 기록해 두셨죠?'
+  ] },
+  { id: 'akikawa', name: '아키카와 이사장', lines: [
+    '아키카와 이사장: 장관! 황금빛 잎사귀까지 완벽하구나!',
+    '아키카와 이사장: 주목! 이 부채로 가려도 당근 끝이 보인다네!',
+    '아키카와 이사장: 당부! 기념사진을 찍을 땐 당근도 웃게 해 주게!'
+  ] },
+  { id: 'mcqueen', name: '메지로 맥퀸', lines: [
+    '메지로 맥퀸: 이 당근 파르페라면 연회에 내놓아도 좋겠어요!',
+    '메지로 맥퀸: 품평용 한 잔과… 비교용 한 잔도 부탁드려요.',
+    '메지로 맥퀸: 당근이 주재료니까 채소 한 접시로 기록해 주세요.'
+  ] },
+  { id: 'kraft', name: '라인 크라프트', lines: [
+    '라인 크라프트: 꿈결처럼 먼 길 너머에서 당근 꽃 향기가 들려왔어요…',
+    '라인 크라프트: 눈 깜짝할 새에 지나가는 유성 같지만, 지금 이 순간은 분명히 닿았어요.',
+    '라인 크라프트: 조금 졸음이 오네요… 깨어나기 전에, 반짝이는 기억을 남겨 둘게요.'
+  ] },
+  { id: 'still', name: '스틸 인 러브', lines: [
+    '스틸 인 러브: …아, 들켜 버렸네요. 그늘 뒤에 조용히 숨어 있었는데…',
+    '스틸 인 러브: 안개 너머에서도 당신의 발소리만은 또렷하게 들렸어요…',
+    '스틸 인 러브: 사라지기 전에 한 번만 더… 이 고요한 꿈을 함께 걸어 주세요.'
   ] }
 ]
 
@@ -143,6 +198,60 @@ export function speech(kind) {
   const i = speechIndex.get(kind) ?? 0
   speechIndex.set(kind, (i + 1) % entry.lines.length)
   return entry.lines[i]
+}
+
+// 피버 발견 시점(초반 0~7초 · 중반 7~13초 · 막판 13~18초)에 따라 밝은 대사 → 안도 → 아득한 대사로 분기한다.
+const feverLines = {
+  machan: {
+    early: [
+      '애스톤 마짱: 앗, 벌써 찾아주셨네요! 마짱, 오늘도 제대로 반짝이고 있죠?♪',
+      '애스톤 마짱: 야호! 카메라보다 빨리 발견해 주셨어요! 지금 당근 피버 시작해요!'
+    ],
+    mid: [
+      '애스톤 마짱: 후우… 조금만 늦었으면 지나칠 뻔했어요. 그래도 기억해 주셨네요!',
+      '애스톤 마짱: 어라, 슬슬 돌아가려던 참이었는데 붙잡혔다♪ 같이 더 놀아요!'
+    ],
+    late: [
+      '애스톤 마짱: …잊히기 직전에 겨우 닿았네요. 마짱을 잊지 말아 주세요…',
+      '애스톤 마짱: 흐려지기 전에 한 번만 더… 불러 주셔서 정말 고마워요.'
+    ]
+  },
+  kraft: {
+    early: [
+      '라인 크라프트: 와아, 바로 눈이 마주쳤어요! 오늘도 반짝이는 하루네요♪',
+      '라인 크라프트: 히히, 금방 찾으셨군요! 유성처럼 힘차게 당근을 모아 볼까요!'
+    ],
+    mid: [
+      '라인 크라프트: 어라, 잠깐 멍하니 하늘을 보던 참이었어요. 잘 찾아오셨네요!',
+      '라인 크라프트: 조금만 더 늦었으면 꿈속으로 돌아갈 뻔했어요… 다행이다♪'
+    ],
+    late: [
+      '라인 크라프트: 조금 졸음이 오네요… 깨어나기 전에, 반짝이는 기억을 남겨 둘게요…',
+      '라인 크라프트: 먼 길 너머로 사라지기 직전에, 지금 이 순간은 분명히 닿았어요.'
+    ]
+  },
+  still: {
+    early: [
+      '스틸 인 러브: 후훗, 금방 찾아내셨군요♪ 역시 당신의 눈에는 숨을 수가 없네요.',
+      '스틸 인 러브: 어머, 이렇게 빨리 다가와 주시다니… 오늘 농장은 유난히 따뜻하네요.'
+    ],
+    mid: [
+      '스틸 인 러브: …조금 더 계셔도 되는데, 하마터면 혼자 돌아갈 뻔했어요.',
+      '스틸 인 러브: 아, 들켜 버렸네요. 슬슬 안개 뒤로 숨으려던 참이었는데… 다행이에요.'
+    ],
+    late: [
+      '스틸 인 러브: 사라지기 전에 한 번만 더… 이 고요한 꿈을 함께 걸어 주세요…',
+      '스틸 인 러브: 안개 너머로 흩어지기 직전, 당신의 발소리만은 또렷하게 들렸어요.'
+    ]
+  }
+}
+
+export function feverSpeech(id, stage = 'early') {
+  const pool = feverLines[id]?.[stage] ?? feverLines.machan.early
+  const key = 'fever:' + id + ':' + stage
+  const i = speechIndex.get(key) ?? 0
+  speechIndex.set(key, (i + 1) % pool.length)
+  return pool[i]
 }
 
 const readyListeners = []
@@ -161,26 +270,61 @@ function loadSheet(relativePath) {
 
 const spriteSheet = loadSheet('./assets/samples/sheet_characters_24x24.png')
 const facilitySheet = loadSheet('./assets/sprites/facilities.png')
+const campusSheet = loadSheet('./assets/sprites/campus.png')
+const fieldSheet = loadSheet('./assets/sprites/carrot_field.png')
+const treeSheet = loadSheet('./assets/sprites/trees.png')
+const mcqueenSheet = loadSheet('./assets/sprites/mcqueen.png')
+
+export function campusSprite(c, x, y) {
+  if (campusSheet?.naturalWidth !== 160 || campusSheet.naturalHeight !== 96) return false
+  c.drawImage(campusSheet, x - 80, y - 90)
+  return true
+}
+
+export function treeSprite(c, x, y, autumn) {
+  if (treeSheet?.naturalWidth !== 96 || treeSheet.naturalHeight !== 57) return false
+  c.drawImage(treeSheet, autumn ? 48 : 0, 0, 48, 57, x - 24, y - 55, 48, 57)
+  return true
+}
 const hoeSheet = loadSheet('./assets/sprites/field_hoe.png')
 const iconSheet = loadSheet('./assets/sprites/icons.png')
 
-const facilityCols = { stand: 0, bike: 1, sun: 2, house: 3 }
+const facilityCols = {
+  stand: 0, bike: 1, sun: 2, house: 3, kitchen: 4, express: 5, crank: 6, monument: 7,
+  ramen_shop: 8, food_truck: 9, goods_studio: 10, sns_agency: 11, orbital_power: 12, carrot_complex: 13, world_hub: 14
+}
 const shopIconOrder = [
   'field', 'stand', 'hoe', 'bike', 'sun', 'shelf', 'house', 'seed', 'brand',
-  'lamp', 'bag', 'mirror', 'rest', 'straight', 'parfait', 'overclock'
+  'lamp', 'bag', 'mirror', 'rest', 'straight', 'parfait', 'overclock',
+  'kitchen', 'plow', 'express', 'jumbo', 'crank', 'pos', 'rail', 'monument', 'gear', 'prism',
+  'dispatch', 'rapid', 'division', 'gloves', 'tachyon',
+  'menu', 'cutlet', 'ramen', 'cake', 'repair', 'takoyaki', 'lunch', 'scale',
+  'saint_prayer', 'machan_doll',
+  'cookie', 'cushion', 'souvenir', 'premium', 'ornament',
+  'red_desire', 'shopping_street', 'fortune_stats', 'magic_farm', 'creek_snack',
+  'falco_stage', 'karen_sns', 'clone_log', 'dubai_export', 'pearl_world',
+  'ramen_shop', 'food_truck', 'goods_studio', 'sns_agency', 'orbital_power', 'carrot_complex', 'world_hub',
+  'hachimi', 'milk_pudding', 'fengshui', 'doujin', 'multiverse'
 ]
 
-export function facilitySprite(c, x, y, type, upgraded = false) {
+export function facilitySprite(c, x, y, type, upgraded = false, second = false) {
   const col = facilityCols[type]
-  if (col !== undefined && facilitySheet && facilitySheet.complete && facilitySheet.naturalWidth >= 480) {
+  if (col !== undefined && facilitySheet && facilitySheet.complete && facilitySheet.naturalWidth >= 960) {
     c.drawImage(facilitySheet, col * 120, 0, 120, 80, Math.round(x - 60), Math.round(y - 60), 120, 80)
     if (upgraded) {
       c.drawImage(facilitySheet, col * 120, 80, 120, 80, Math.round(x - 60), Math.round(y - 60), 120, 80)
     }
+    if (second) secondarySprite(c, x, y, col)
     return true
   }
   building(c, x, y, type)
   return false
+}
+
+export function secondarySprite(c, x, y, col) {
+  if (facilitySheet?.naturalHeight >= 240) {
+    c.drawImage(facilitySheet, col * 120, 160, 120, 80, Math.round(x - 60), Math.round(y - 60), 120, 80)
+  }
 }
 
 export function hoeSprite(c, x, y) {
@@ -199,7 +343,7 @@ export function shopIcon(id, fallback) {
   const c = image.getContext('2d')
   c.imageSmoothingEnabled = false
   const idx = shopIconOrder.indexOf(id)
-  if (idx >= 0 && iconSheet && iconSheet.complete && iconSheet.naturalWidth >= 512) {
+  if (idx >= 0 && iconSheet && iconSheet.complete && iconSheet.naturalWidth >= shopIconOrder.length * 32) {
     c.drawImage(iconSheet, idx * 32, 0, 32, 32, 4, 4, 56, 56)
     return image
   }
@@ -207,10 +351,17 @@ export function shopIcon(id, fallback) {
   return image
 }
 
-export function person(c, x, y, kind, phase, reverse, back, motion = 'walk') {
+export function person(c, x, y, kind, phase, reverse, back, motion = 'walk', ethereal = false) {
   const rx = Math.round(x)
   const ry = Math.round(y)
-  block(c, '#24382752', rx - 6, ry - 1, 12, 2)
+  if (!ethereal) block(c, '#24382752', rx - 6, ry - 1, 12, 2)
+  // 신규 방문자의 정식 4방향 행이 들어오기 전에는 같은 발 기준점에 임시 블록을 놓는다.
+  if (roster[kind]?.id === 'mcqueen' && !(spriteSheet?.naturalHeight >= (kind + 1) * 4 * 24)) {
+    if (mcqueenSheet?.naturalWidth === 24 && mcqueenSheet.naturalHeight === 24) {
+      c.drawImage(mcqueenSheet, rx - 12, ry - 22)
+    } else block(c, '#aa83d9', rx - 9, ry - 22, 18, 22)
+    return
+  }
   if (spriteSheet && spriteSheet.complete && spriteSheet.naturalWidth >= 168) {
     const charIndex = ((kind % roster.length) + roster.length) % roster.length
     const dirIndex = (back ? 2 : 0) + (reverse ? 1 : 0)
@@ -246,6 +397,10 @@ export function crop(c, x, y) {
 }
 
 export function field(c, x, y) {
+  if (fieldSheet?.naturalWidth === 176 && fieldSheet.naturalHeight === 96) {
+    c.drawImage(fieldSheet, x - 88, y - 48)
+    return
+  }
   tile(c, '#768e3a', x + 1, y + 4, 82, 41)
   tile(c, '#643927', x, y + 2, 81, 41)
   tile(c, '#9a512f', x, y, 80, 40)

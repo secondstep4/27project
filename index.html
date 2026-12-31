@@ -4,21 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf9eb">
-  <title>학원 농장 · 27project v0.1.1</title>
+  <meta name="description" content="당근밭 하나로 학원의 빚을 갚고 세계로 뻗어나가는 우마무스메 2차 창작 웹 방치형 클리커 게임, 학원 농장 (27project)">
+  <meta property="og:title" content="학원 농장 · 27project">
+  <meta property="og:description" content="당근 재배·특산 밈 상품·특수 연구·환생으로 학원 농장을 키워 보세요!">
+  <title>학원 농장 · 27project</title>
   <link href="style.css" rel="stylesheet">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23fcf9eb'/%3E%3Cpath d='M7 2h2v3H7z' fill='%233e8c40'/%3E%3Cpath d='M5 3h2v2H5zm4 0h2v2H9z' fill='%2392de45'/%3E%3Cpath d='M5 5h6l-2 9H7z' fill='%23ff7b24'/%3E%3Cpath d='M6 6h2v4H6z' fill='%23ffc84a'/%3E%3C/svg%3E">
   <script type="module" src="main.mjs"></script>
 </head>
 <body>
   <header>
     <h1><span class="logo" data-icon="stock"></span>학원 농장</h1>
-    <div class="wallet">
-      <div id="gold"><span data-icon="gold"></span><div>골드 <small>G</small><strong>0</strong></div>
+    <div class="wallet" aria-label="보유량과 초당 변화율">
+      <div id="gold"><span data-icon="gold"></span><div>골드 <small>G</small><time id="countdown" aria-label="다음 판매까지 남은 시간"></time><strong>0</strong><span class="delta"></span></div>
+        <span class="sale-track" aria-hidden="true"><span></span></span>
         <output id="receipt"></output>
       </div>
-      <div id="stock"><span data-icon="stock"></span><div>당근 재고 <small>개</small><strong>0</strong></div></div>
-      <div id="energy" hidden><span data-icon="energy"></span><div>에너지 <small>E</small><strong>0</strong></div></div>
-      <div id="research" hidden><span data-icon="research"></span><div>연구 <small>R</small><strong>0</strong></div></div>
+      <div id="stock"><span data-icon="stock"></span><div>당근 재고 <small>개</small><strong>0</strong><span class="delta"></span></div></div>
+      <div id="energy" hidden><span data-icon="energy"></span><div>에너지 <small>E</small><strong>0</strong><span class="delta"></span></div></div>
+      <div id="research" hidden><span data-icon="research"></span><div>연구 <small>R</small><strong>0</strong><span class="delta"></span></div></div>
+      <div id="popularity" hidden><span data-icon="popularity"></span><div>인기도 <small>★</small><strong>0</strong><span class="delta"></span></div></div>
     </div>
     <button id="stats" aria-label="사업 통계">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>통계
@@ -28,6 +33,7 @@
     <section id="farm" aria-label="농장 지도">
       <canvas id="world" aria-label="학원 당근밭. 일꾼을 눌러보세요."></canvas>
       <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0q0 5-7 12-7-7-7-12Z"/><circle cx="12" cy="10" r="2"/></svg><span id="place">학원 앞마당</span></div>
+      <button id="home" hidden aria-label="학원 앞마당으로 돌아가기">‹ 앞마당</button>
       <div id="bonus" hidden></div>
       <section id="guide" hidden aria-live="polite">
         <button id="dismiss" aria-label="해금 안내 닫기">×</button>
@@ -39,13 +45,15 @@
       <button id="east" aria-label="동쪽 보기" hidden>›</button>
       <div id="message" role="status"></div>
       <div class="controls">
-        <button id="grow"><span data-icon="stock"></span>당근 재배하기</button>
+        <button id="grow"><span data-icon="stock"></span>당근 재배하기<small id="growAmount"></small></button>
         <button id="toggle" aria-expanded="false" aria-controls="shop"><span data-icon="shop"></span>상점</button>
       </div>
     </section>
     <aside id="shop" aria-label="상점">
       <div class="shop-title">
         <h2><span data-icon="shop"></span>상점</h2>
+        <button id="unlock" type="button" hidden title="별도 테스트 농장에서 모든 시설과 연구를 엽니다">전체 해금</button>
+        <button id="returnFarm" type="button" hidden>본편 복귀</button>
         <button id="close" aria-label="상점 닫기">×</button>
       </div>
       <nav aria-label="분야"></nav>
@@ -54,17 +62,20 @@
           <span data-icon="stock"></span>
           <div><b>첫 수확</b><p id="firstSale"></p></div>
         </div>
+        <section id="staffing" hidden>
+          <b>지원자가 더 없어요</b>
+          <p>시설마다 일할 수 있는 담당자는 두 명뿐이에요. 다음 설비 개발비는 1,200G, 3,600G, 10,800G로 올라요.</p>
+          <button id="signal" type="button">환생</button>
+        </section>
+        <section id="potionGuide" hidden><b>아그네스 타키온의 제안</b><p>“일손이 부족하다면 이 분열물약을 써 보지 않겠나? 한 방울만… 아니, 한 방울만!”</p><span></span></section>
+        <p id="labGuide" hidden></p>
+        <details id="products" open hidden>
+          <summary>특산 주문 <span id="productCount"></span></summary>
+          <p id="productHelp"></p>
+          <div id="productList"></div>
+        </details>
         <div id="offers"></div>
-        <div id="next">
-          <span class="locked"></span>
-          <div><div class="next-head"><b id="nextTitle">다음 해금</b><span id="nextTab"></span></div><p id="hint"></p><progress></progress><small></small></div>
-        </div>
-      </div>
-      <div id="flow">
-        <h3>농장 현황</h3>
-        <div>자동 생산 <strong id="production"></strong></div>
-        <div>판매 능력 <strong id="sales"></strong></div>
-        <div>다음 정산 <strong id="change"></strong></div>
+        <p id="emptyTab" hidden></p>
       </div>
     </aside>
   </main>
@@ -74,12 +85,41 @@
       학원 소식
     </button>
     <div id="ticker"><span></span></div>
+    <strong id="lifeBadge" title="현재 회차"></strong>
+    <button id="rewind" hidden>환생</button>
     <button id="log">기록 <span>›</span></button>
   </footer>
   <dialog aria-labelledby="title">
     <form method="dialog"><h2 id="title"></h2><button aria-label="닫기">×</button></form>
     <div id="body"></div>
   </dialog>
+  <dialog id="patronModal" class="patron-modal" aria-labelledby="patronTitle">
+    <div class="patron-head">
+      <span id="patronTag" class="patron-tag">깜짝 방문</span>
+      <h2 id="patronTitle"></h2>
+    </div>
+    <div class="patron-body">
+      <blockquote id="patronScene" class="patron-scene"></blockquote>
+      <strong id="patronWho"></strong>
+      <p id="patronLine"></p>
+      <div id="patronGift" class="patron-gift"></div>
+      <button id="patronOk" type="button">감사히 받기</button>
+    </div>
+  </dialog>
   <div id="warning" role="alert" hidden></div>
+  <dialog id="end" aria-labelledby="endTitle">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="chapter">
+      <div id="chapterArt" aria-hidden="true"></div>
+      <small id="chapterLabel"></small>
+      <h2 id="endTitle" tabindex="-1"></h2>
+      <p id="endText"></p>
+      <p id="clockError" role="alert" hidden></p>
+      <div class="choices">
+        <button id="backToFarm">돌아가기</button>
+        <button id="continueStory"></button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

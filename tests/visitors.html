@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>앞마당 방문자 미리보기</title>
+<style>
+  body { margin: 0 auto; max-width: 960px; padding: 16px; background:#faf8ec; color:#243d36; font:16px/1.55 system-ui,sans-serif }
+  h1 { font-size:22px; margin:0 0 8px }
+  nav { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 }
+  button { padding:7px 12px; font:inherit; background:white; border:2px solid #273b32; border-radius:9px; cursor:pointer }
+  button[aria-pressed=true] { background:#275541; color:white }
+  canvas { width:100%; height:clamp(250px,55vh,440px); image-rendering:pixelated; display:block; touch-action:manipulation }
+  output { display:block; font-weight:bold; padding:10px 0 }
+  p { margin:0 }
+</style>
+<h1>농장 방문자 미리보기</h1>
+<p>장면을 고르면 처음부터 재생합니다. 손님이나 일꾼을 직접 눌러 보세요. 이 페이지는 별도의 임시 농장을 사용합니다.</p>
+<nav>
+  <button data-scene="machan">마짱</button>
+  <button data-scene="kraft">라인 크라프트</button>
+  <button data-scene="still">스틸 인 러브</button>
+  <button data-scene="bike">직선 배송</button>
+  <button data-scene="express">직선 물류</button>
+  <button data-scene="monument">이사장 산책</button>
+</nav>
+<canvas aria-label="방문자 시연 지도"></canvas>
+<output aria-live="polite"></output>
+<p id="clock"></p>
+<button id="sampleGrow">당근 재배하기</button> <span id="sales"></span>
+<script type="module">
+import { scene, observation } from '../world.mjs'
+import { start, advance, discover, feverGuest, feverMultiplier, grow, rates } from '../game.mjs'
+import { observations, fever } from '../data.mjs'
+import { speech } from '../art.mjs'
+
+const canvas = document.querySelector('canvas')
+const farm = scene(canvas)
+const status = document.querySelector('output')
+const clock = document.querySelector('#clock')
+const sales = document.querySelector('#sales')
+const buttons = document.querySelectorAll('button[data-scene]')
+let state, origin, previous, length
+
+const harvest = document.querySelector('#sampleGrow')
+harvest.onclick = () => {
+  frameTime()
+  status.textContent = '당근 +' + grow(state) + '개'
+}
+
+function preview(id) {
+  state = start()
+  state.owned.field = state.owned.stand = 1
+  state.stock = state.made = 5000
+  if (['bike','express','monument'].includes(id)) {
+    state.owned[id] = 1
+    // 본편의 출현 조건을 그대로 사용해 해당 장면의 시작 시각을 찾는다.
+    for (let slot = 1; slot <= 100; slot++) {
+      state.time = slot * observations.interval
+      if (observation(state)?.site === id) break
+    }
+    length = id === 'monument' ? observations.walkSeconds : observations.deliverySeconds
+  } else {
+    for (let slot = 0; slot < 12; slot++) {
+      state.time = fever.start + slot * fever.interval
+      if (feverGuest(state) === id) break
+    }
+    length = fever.window
+  }
+  for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.scene === id)
+  origin = state.time
+  previous = performance.now()
+  status.textContent = fever.guests.includes(id) ? '그늘진 구석에 반투명하게 나타납니다. 사라지기 전에 눌러 보세요.' : ''
+  farm.render(state)
+  if (fever.guests.includes(id)) {
+    const spot = farm.feverSpot()
+    if (spot) farm.focusX(spot.x)
+  } else {
+    farm.focus(id === 'monument' ? 'field' : id)
+  }
+  farm.render(state)
+}
+
+for (const button of buttons) button.onclick = () => preview(button.dataset.scene)
+canvas.onclick = event => {
+  const bounds = canvas.getBoundingClientRect()
+  const actor = farm.hit(event.clientX - bounds.left, event.clientY - bounds.top)
+  if (!actor) return
+  if (actor.fever) {
+    if (!discover(state, actor.fever)) return
+    farm.vanish(actor)
+  }
+  if (actor.site === 'monument') actor.fanUntil = state.time + 2
+  status.textContent = actor.encounter?.line ?? speech(actor.kind)
+}
+
+function frameTime() {
+  const now = performance.now()
+  const end = Math.max(origin + length, state.until)
+  advance(state, Math.min(end - state.time, (now - previous) / 1000))
+  previous = now
+  return end
+}
+
+function frame() {
+  const end = frameTime()
+  farm.render(state)
+  harvest.disabled = state.time >= end
+  const rate = rates(state)
+  sales.textContent = '재고 ' + Math.floor(state.stock) + '개 · 판매 한도 ' +
+    rate.sales + '개/초 · 판매 단가 ' + rate.price + 'G'
+  clock.textContent = state.time >= end ? '장면 종료 · 위 버튼을 눌러 다시 보기' :
+    state.until > state.time ? '재배 +' + fever.extraClick + ' · 판매 한도 ×' + feverMultiplier(state) + ' · ' + Math.ceil(state.until - state.time) + '초' :
+    '남은 시간 ' + (end - state.time).toFixed(1) + '초'
+  requestAnimationFrame(frame)
+}
+preview('machan')
+requestAnimationFrame(frame)
+</script>
+</html>
