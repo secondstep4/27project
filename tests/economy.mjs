@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { feverGuest, feverMultiplier, feverInterval, feverDuration, harvestSize, effectiveCarrots, rollPatron } from '../game.mjs'
 import { carrot, items, fever, news, study, saleInterval, products } from '../data.mjs'
 import {
-  start, advance, forecast, grow, available, canBuy, buy, cost, rates, discover, visitor, headlines, restore, pendingGuide
+  start, advance, forecast, grow, available, canBuy, buy, cost, shopStock, rates, discover, visitor, headlines, restore, pendingGuide
 } from '../game.mjs'
 
 test('통합 명세 T01: 생산 12, 판매 8→16, 경계당 한 번씩 정산한다', t => {
@@ -694,6 +694,10 @@ test('타키온 투자는 에너지만 기하급수적으로(×10) 일시 차감
   s.life = 2
   assert.ok(!available(s, investment))
   s.owned.division = 1
+  s.energy = 0
+  // 핵심 연구(타키온 투자·다차원 해석)는 에너지/R이 부족해도 연구 탭에 항상 표시된다.
+  const labIds = shopStock(s).lab.offers.map(i => i.id)
+  assert.ok(labIds.includes('tachyon') && labIds.includes('multiverse'))
   s.energy = investment.cost.energy - 1
   assert.ok(!buy(s, investment))
   assert.equal(s.energy, investment.cost.energy - 1)

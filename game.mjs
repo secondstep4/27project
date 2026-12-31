@@ -186,12 +186,12 @@ export function studying(state) {
   return state.life === 0 ? state.revenue >= study.goal : state.life >= 2 && Boolean(state.owned.division)
 }
 
-// 재화를 충족한 품목은 앞 품목 구매를 강제하지 않는다. 나머지 중 한 장만 예고한다.
+// 재화를 충족한 품목은 앞 품목 구매를 강제하지 않는다. 핵심 다단계 연구(pinned)는 해금 즉시 항상 표시한다.
 export function shopStock(state) {
   const tabs = { special: { offers: [], preview: null } }
   for (const item of items) {
     const tab = tabs[item.group] ??= { offers:[], preview:null }
-    if (state.owned[item.id] || canBuy(state, item)) {
+    if (state.owned[item.id] || canBuy(state, item) || (item.pinned && available(state, item))) {
       tab.offers.push(item)
     } else if (!tab.preview && offeredInRun(state, item)) {
       tab.preview = item

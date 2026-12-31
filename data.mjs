@@ -196,7 +196,7 @@ export const items = [
     hint: '연구실에서 똑같은 발소리가 들려요.', after: '출근부에 같은 이름이 나란히 적혔어요. 세 번째 담당자부터 복제 일꾼이 합류합니다.',
     description: '타키온이 건넨 물약입니다. 담당자가 두 명인 시설에 세 번째 일꾼을 붙이면 복제가 시작됩니다.' },
   { id: 'tachyon', group: 'lab', name: '타키온에게 투자하기', goal: 900, cost: { energy: 150 }, levels: 8, levelFactor: 10,
-    researchFactor: 2.5, hint: '연구실 콘센트가 하나 더 필요하대요.',
+    researchFactor: 2.5, pinned: true, hint: '연구실 콘센트가 하나 더 필요하대요.',
     description: '비축 에너지(단계당 ×10)를 쏟아부어 이번 회차의 초당 연구 속도를 2.5배씩 끌어올립니다.',
     notes: [
       '“비축한 에너지로 연구 시간을 사는 거지. 전기 요금은 보지 말게.”',
@@ -210,7 +210,7 @@ export const items = [
       '“완벽해! 이제 학원의 모든 콘센트가 내 논문을 위해 뛰고 있네!”'
     ] },
   { id: 'multiverse', group: 'lab', name: '다차원 해석', goal: 900, cost: { research: 20 },
-    levels: 10, levelFactor: 2.2, permanent: true, multiverseFactor: 2,
+    levels: 10, levelFactor: 2.2, permanent: true, pinned: true, multiverseFactor: 2,
     hint: '타키온이 시계를 노려보며 수상한 차원 방정식을 적고 있어요…',
     description: '“잘 모르겠지만 도움이 될지도 모르지. 뭐, 운석이라도 떨어지지 않으면 쓸 일은 없을 테지만 말이야.” (환생 시 영구 각성 · 단계당 연구·전 능력 ×2 & 시작 자금 지원)',
     notes: [
